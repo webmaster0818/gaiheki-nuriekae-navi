@@ -2010,7 +2010,7 @@
     "maker": "菊水化学工業",
     "name": "ロイヤル無機α・ロイヤル無機",
     "checked": "2026年11月10日",
-    "updatedAt": "2026年11月10日",
+    "updatedAt": "2026年11月29日",
     "officialUrl": "https://www.kikusui-chem.co.jp/products/post_67.html",
     "seoTitle": "ロイヤル無機αとロイヤル無機の違い｜菊水化学工業の無機塗料4製品の期待耐用年数・所要量",
     "h1": "ロイヤル無機αとロイヤル無機の違い｜遮熱タイプを含む4製品",
@@ -2054,10 +2054,10 @@
               ],
               [
                 "荷姿",
+                "中塗材15kg／缶・4kg／缶、上塗材15kg／缶・4kg／缶",
+                "15kg／缶・4kg／缶",
                 "中塗材15kg／缶、上塗材15kg／缶",
-                "15kg／缶",
-                "中塗材15kg／缶、上塗材15kg／缶",
-                "15kg／缶"
+                "15kg／缶・4kg／缶"
               ],
               [
                 "所要量",
@@ -2200,6 +2200,11 @@
       }
     ],
     "related": [
+      {
+        "href": "/paint/compare/rock-genuine-vs-royal-muki/",
+        "title": "ロック ジェニュインとロイヤル無機の違い",
+        "desc": "水性1液のハイブリッド無機系塗料を両社の公式仕様で比較"
+      },
       {
         "href": "/paint/compare/luxe-muki-top-vs-royal-muki/",
         "title": "ラグゼMUKIトップとロイヤル無機の違い",
@@ -5344,7 +5349,7 @@
     "maker": "菊水化学工業",
     "name": "水系ファインコートフッ素 BMB・水系ファインコートフッ素DX BMB",
     "checked": "2026年11月17日",
-    "updatedAt": "2026年11月17日",
+    "updatedAt": "2026年11月29日",
     "officialUrl": "https://www.kikusui-chem.co.jp/products/post_54.html",
     "seoTitle": "水系ファインコートフッ素BMBとDX BMBの違い｜菊水化学工業のふっ素塗料の仕様",
     "h1": "水系ファインコートフッ素 BMB・DX BMBとは｜1液と2液の違いと製品仕様",
@@ -5370,12 +5375,12 @@
               ],
               [
                 "上塗材の荷姿",
-                "15kg／缶",
+                "15kg／缶・4kg／缶",
                 "主材15kg／缶・硬化剤0.5kg／缶"
               ],
               [
                 "中塗材",
-                "水系ファインコートフッ素 中塗 BMB（15kg／缶）",
+                "水系ファインコートフッ素 中塗 BMB（15kg／缶・4kg／缶）",
                 "水系ファインコートフッ素 中塗 BMB（15kg／缶）"
               ],
               [
@@ -5707,6 +5712,11 @@
       }
     ],
     "related": [
+      {
+        "href": "/paint/compare/rock-genuine-vs-royal-muki/",
+        "title": "ロック ジェニュインとロイヤル無機の違い",
+        "desc": "水性1液のハイブリッド無機系塗料を両社の公式仕様で比較"
+      },
       {
         "href": "/paint/maker/rockpaint/",
         "title": "ロックペイントの外壁用塗料",
@@ -7546,7 +7556,7 @@
     },
     "name": "ロイヤルシリコン遮熱",
     "checked": "2026年11月20日",
-    "updatedAt": "2026年11月20日",
+    "updatedAt": "2026年11月29日",
     "officialUrl": "https://www.kikusui-chem.co.jp/products/post_32.html",
     "seoTitle": "ロイヤルシリコン遮熱とは｜菊水化学工業のシリコン遮熱塗料の仕様と期待耐用年数",
     "h1": "ロイヤルシリコン遮熱とは｜シリコン樹脂の遮熱塗料の仕様",
@@ -7582,7 +7592,7 @@
               ],
               [
                 "荷姿",
-                "15kg／缶"
+                "15kg／缶・4kg／缶"
               ],
               [
                 "光沢",
