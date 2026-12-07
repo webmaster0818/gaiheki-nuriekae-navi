@@ -174,6 +174,24 @@ function Hero() {
   );
 }
 
+/* ─── 冒頭の即答：ヌリカエ（ぬりかえ）とは・当サイトの役割（2026-12-07） ─── */
+function NurikaeQuick() {
+  const a = "font-bold text-[color:var(--gw-navy)] underline underline-offset-2";
+  return (
+    <section className="border-b border-[color:var(--gw-border)] bg-white">
+      <div className="gw-container py-5 md:py-6">
+        <h2 className="text-[17px] font-bold md:text-[19px]">ヌリカエ（ぬりかえ）とは：当サイトとの違い</h2>
+        <p className="mt-2 max-w-[52em] text-[14px] leading-[1.9]">
+          ヌリカエ（ぬりかえ）は、株式会社Re:Factが運営する外壁塗装の会社探しサイトです。利用は無料で、都道府県別の業者一覧や公式のランキングから掲載会社（5,718社・公式トップの12月7日更新の表示）を探して直接問い合わせるか、アドバイザーに条件を伝えて会社の紹介を受けられます（ヌリカエ公式 2026年12月7日確認）。
+        </p>
+        <p className="mt-2 max-w-[52em] text-[14px] leading-[1.9]">
+          当サイト「外壁ぬりかえナビ」はヌリカエの公式サイトではなく、ヌリカエを含む一括見積もり・紹介サービス10社を比べる比較サイトです。比較サイトを選ぶときは、紹介を受けるか自分で探すか、紹介される社数、断りの連絡の代行、保証の有無を見比べてください。10社の順位と順位の根拠は<Link href="/ranking/" className={a}>ランキングはこちら</Link>、ヌリカエの業者一覧・ランキングの見方は<Link href="/company/nurikae/" className={a}>ヌリカエの業者一覧・ランキング・評判</Link>、仕組みと加盟業者の審査は<a href="#nurikae" className={a}>このページの下</a>でご説明します。
+        </p>
+      </div>
+    </section>
+  );
+}
+
 /* ─── 数字（サイト内のデータから数えた値） ─── */
 const TROUBLE_PAGES = troubles.length + 1; // /trouble/[slug]（data/troubles.json）＋ /trouble/chalking/
 
@@ -338,7 +356,7 @@ function NurikaeBox() {
             <ul className="grid gap-3 text-[14px] leading-[1.85]">
               <li className="gw-dot">運営会社は株式会社Re:Factです。相談と会社紹介は無料で、専門アドバイザーに希望を伝えて紹介を受ける方法（最大4社）と、都道府県や条件で塗装会社を検索して直接問い合わせる方法があります。断りにくい場合は、アドバイザーが塗装会社への断りを代行します。</li>
               <li className="gw-dot">掲載会社は、財務状況・過去の施工実績・クレームの有無などの審査を通った会社としています。公開されている加盟基準は、建設工事保険への加入、会社・代表者に建築関連法規や消費者契約法などによる処罰実績がないこと、自社サイトがあり検索で見つかることで、「加盟基準は他にもございます」と記載されています。</li>
-              <li className="gw-dot">業者一覧は、公式サイトの「エリアから探す」「ランキングから探す」から都道府県・市区町村ごとに見られます。エリアのランキングは、直近6か月にヌリカエを通じて契約に至った件数の多い順です。公式トップの掲載社数は5,718社（10月29日更新の表示）です。</li>
+              <li className="gw-dot">業者一覧は、公式サイトの「エリアから探す」「ランキングから探す」から都道府県・市区町村ごとに見られます。エリアのランキングは、直近6か月にヌリカエを通じて契約に至った件数の多い順です。公式トップの掲載社数は5,718社（12月7日更新の表示・2026年12月7日確認）です。</li>
             </ul>
             <p className="mt-4 text-[12px] leading-relaxed text-[color:var(--gw-muted)]">
               出典：ヌリカエ公式
@@ -356,6 +374,11 @@ function NurikaeBox() {
               は一括見積もりサービス10社の比較です。ヌリカエのエリア別ランキング・業者一覧の見方と評判は
               <Link href="/company/nurikae/" className={a}>ヌリカエのランキング・業者一覧・評判</Link>
               にまとめています。
+            </p>
+            <p className="mt-3 text-[14px] leading-[1.85]">
+              当サイトの10社の順位と、順位の根拠（対応エリア・紹介できる会社の数・保証・口コミの公開状況）は
+              <Link href="/ranking/" className={a}>ランキングはこちら</Link>
+              をご覧ください。
             </p>
             <p className="mt-4 text-[12px] leading-relaxed text-[color:var(--gw-muted)]">
               出典：株式会社Re:Fact「
@@ -491,6 +514,7 @@ export default function HomePage() {
       <main className="gw-page">
         <ScrollReveal />
         <Hero />
+        <NurikaeQuick />
         <TrustBadges />
         <TroubleFinder />
         <AreaSection />
