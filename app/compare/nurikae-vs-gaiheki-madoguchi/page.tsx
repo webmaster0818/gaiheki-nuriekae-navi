@@ -341,7 +341,7 @@ export default function Page() {
       ]}
       related={[
         { href: "/company/nurikae/", title: "ヌリカエの特徴", desc: "評判・デメリット・ランキングの仕組み" },
-        { href: "/company/gaiheki-madoguchi/", title: "外壁塗装の窓口の特徴", desc: "加盟店・審査・紹介の流れと注意点" },
+        { href: "/company/gaiheki-madoguchi/", title: "外壁塗装の窓口の会社情報・加盟店", desc: "加盟の費用・審査・紹介の仕組み（施工店向けの公式情報）" },
         { href: "/company/gaiheki-madoguchi/kameiten/", title: "外壁塗装の窓口の加盟店", desc: "都道府県別の掲載社数と探し方" },
         { href: "/review/gaiheki-madoguchi/", title: "外壁塗装の窓口の評判・口コミ", desc: "利用者の声とプレゼント条件・注意点" },
         { href: "/guide/warranty/", title: "外壁塗装の保証", desc: "保証書とリフォーム瑕疵保険の確認事項" },

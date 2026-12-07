@@ -322,6 +322,13 @@ export default async function CompanyPage({ params }: Props) {
         {slug === "gaiheki-madoguchi" && (
           <RelatedGuides title="加盟店" items={[{ href: "/company/gaiheki-madoguchi/kameiten/", title: "外壁塗装の窓口の加盟店", desc: "都道府県別の掲載社数（公式の都道府県別ページで確認）" }]} />
         )}
+        {/* 比較ページとの役割分担（2026-12-07）：会社ページ＝その社の情報、比較ページ＝2社の違い */}
+        {slug === "gaiheki-madoguchi" && (
+          <RelatedGuides title="比較" items={[{ href: "/compare/nurikae-vs-gaiheki-madoguchi/", title: "ヌリカエと外壁塗装の窓口の比較", desc: "紹介の仕組み・紹介社数・保証など2社の違い（両社の公式サイトで確認）" }]} />
+        )}
+        {slug === "ribilo" && (
+          <RelatedGuides title="比較" items={[{ href: "/compare/protimes-vs-ribilo/", title: "プロタイムズとリビロペイントの違い", desc: "店舗型と紹介サイトの仕組みの違い（両社の公式サイトで確認）" }]} />
+        )}
 
         {/* CTA */}
         {company.officialUrl && (
