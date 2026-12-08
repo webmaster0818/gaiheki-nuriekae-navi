@@ -99,6 +99,20 @@ export default function RankingPage() {
           <h1 className="text-2xl md:text-3xl font-bold text-[var(--color-text)]">
             外壁塗装業者ランキング2026
           </h1>
+          <div className="mt-3 p-4 bg-[var(--color-primary-light)] border border-[var(--color-primary)] rounded-xl">
+            <p className="text-[var(--color-text)] leading-relaxed">
+              このページは、外壁塗装の業者探しに使われる一括見積もり・紹介サービス10社（ヌリカエを含む）を、対応エリア・紹介できる会社の数・保証・口コミの公開状況で比べて当サイトが順位を付けた比較ページで、塗装会社そのものの順位ではありません。ヌリカエは株式会社Re:Factが運営する外壁塗装の会社探しサイトで、掲載社数は5,718社（公式トップの12月8日更新の表示）です。当サイトはヌリカエの公式サイトではなく、ヌリカエを紹介サービスの一つとして比べています。
+            </p>
+            <p className="mt-2 text-[var(--color-text)] leading-relaxed">
+              ヌリカエ自身も、加盟する塗装会社のランキングを公開しています。2026年10月5日発表の「みんなに選ばれた塗装店ランキング 2026年上半期＜全国版＞」は、2026年4月1日〜9月30日にヌリカエを通じて契約に至った外壁・屋根塗装工事の件数で加盟4,637社を順位付けしたもので、1位は三和ペイント株式会社（大阪府大阪市）、2位は株式会社ファインテック（大阪府大阪市）、3位は株式会社美全（兵庫県西宮市）です。都道府県別の順位は、ヌリカエ公式サイトの「ランキングから探す」で見られます。
+            </p>
+            <p className="mt-2 text-xs text-[var(--color-text-muted)]">
+              出典（2026年12月8日確認）：
+              <a href="https://www.nuri-kae.jp/" target="_blank" rel="noopener noreferrer nofollow" className="underline">ヌリカエ公式サイト</a>
+              ／
+              <a href="https://prtimes.jp/main/html/rd/p/000000004.000189102.html" target="_blank" rel="noopener noreferrer nofollow" className="underline">株式会社Re:Fact「ヌリカエ みんなに選ばれた塗装店ランキング 2026年上半期＜全国版＞」（PR TIMES）</a>
+            </p>
+          </div>
           <div className="mt-3 p-4 bg-white border border-[var(--color-border)] rounded-xl">
             <p className="text-[var(--color-text)] leading-relaxed">
               外壁塗装の業者探しに使われるサービス10社の当サイトの順位は、<strong>1位ヌリカエ、2位外壁塗装の窓口、3位プロタイムズ</strong>です。ヌリカエは財務状況・工事実績・クレームの有無などの審査を通った会社だけを掲載する紹介サービス、外壁塗装の窓口は全国5,500社以上の加盟店から最大4社の相見積もりを取れる紹介サービスです。プロタイムズは塗料メーカーのアステックペイントを本部とする塗装会社のチェーン（全国約265店舗・2026年時点の公式表記）で、紹介サービスとは仕組みが異なります。
