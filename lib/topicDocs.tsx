@@ -8,7 +8,7 @@ import topicData from "@/data/topic-docs.json";
 
 export type TopicDoc = PaintDoc & {
   path: string;
-  hub: "paint" | "trouble" | "material";
+  hub: "paint" | "trouble" | "material" | "guide";
   shortTitle: string;
   crumbs: { label: string; href?: string }[];
 };

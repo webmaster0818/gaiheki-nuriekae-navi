@@ -264,6 +264,7 @@ export default function Page() {
       related={[
         { href: "/guide/construction-flow/", title: "外壁塗装の工事の流れ", desc: "着工前の準備から引き渡しまで" },
         { href: "/guide/futaibu/", title: "付帯部の点検と塗装", desc: "破風板・鼻隠し・軒天井・雨戸のチェック項目" },
+        { href: "/guide/shutter-tosou/", title: "シャッターの塗装", desc: "さび止めと下地処理、塗装できない種類" },
         { href: "/trouble/crack/", title: "外壁のひび割れ", desc: "原因と補修の考え方" },
         { href: "/trouble/chalking/", title: "チョーキング（白い粉）", desc: "塗り替えの目安と見積書の確認点" },
         { href: "/material/mortar/", title: "モルタル外壁の塗り替え", desc: "ひび割れ・浮きの補修と弾性塗料" },

@@ -144,6 +144,8 @@ export default function Page() {
         { href: "/guide/construction-flow/", title: "外壁塗装の工事の流れ", desc: "着工前の準備から引き渡しまで" },
         { href: "/guide/scaffold/", title: "外壁塗装の足場", desc: "足場の役割と確認事項" },
         { href: "/guide/sealing/", title: "シーリングの打ち替えと増し打ち", desc: "工法の違いと確認事項" },
+        { href: "/guide/shutter-tosou/", title: "シャッターの塗装", desc: "塗れる種類・塗れない種類と再塗装の目安" },
+        { href: "/guide/kiso-tosou/", title: "住宅の基礎の塗装", desc: "目的と基礎専用塗料3製品の比較" },
         { href: "/guide/roof-wall/", title: "外壁と屋根の塗装を同時に行う場合", desc: "足場の共用・工程・屋根材ごとの注意" },
         { href: "/paint/product/fine-urethane-u100/", title: "ファインウレタンU100", desc: "外壁・鉄部・木部に適用できるウレタン塗料" },
         { href: "/guide/contract/", title: "契約前に確認する書類", desc: "見積書・契約書・約款の確認項目" },
