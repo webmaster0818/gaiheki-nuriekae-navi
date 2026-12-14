@@ -5,6 +5,7 @@ import SiteFooter from "@/components/SiteFooter";
 import Breadcrumb from "@/components/Breadcrumb";
 import companies from "@/data/companies.json";
 import { getVerifiedRating } from "@/lib/verifiedRating";
+import { affiliateLinks } from "@/lib/affiliate";
 import RelatedGuides, { GUIDES } from "@/components/RelatedGuides";
 
 export const metadata: Metadata = {
@@ -214,7 +215,15 @@ export default function RankingPage() {
               </div>
 
               <div className="mt-4 flex flex-col sm:flex-row gap-2">
-                {company.officialUrl ? (
+                {affiliateLinks[company.slug] ? (
+                <div className="flex-1 flex flex-col items-stretch">
+                  <div
+                    className="[&_a]:block [&_a]:py-3 [&_a]:text-center [&_a]:bg-[var(--color-secondary)] hover:[&_a]:bg-[var(--color-secondary-dark)] [&_a]:text-white [&_a]:font-bold [&_a]:rounded-xl [&_a]:text-sm"
+                    dangerouslySetInnerHTML={{ __html: affiliateLinks[company.slug] }}
+                  />
+                  <span className="mt-1 text-[11px] text-[var(--color-text-muted)] text-center">［PR］広告リンクです</span>
+                </div>
+                ) : company.officialUrl ? (
                 <a
                   href={company.officialUrl}
                   target="_blank"

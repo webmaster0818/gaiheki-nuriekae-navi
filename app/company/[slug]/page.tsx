@@ -7,6 +7,7 @@ import Breadcrumb from "@/components/Breadcrumb";
 import companies from "@/data/companies.json";
 import reviews from "@/data/reviews.json";
 import { getVerifiedRating } from "@/lib/verifiedRating";
+import { affiliateLinks } from "@/lib/affiliate";
 import { MERGED_REVIEW_SLUGS } from "@/lib/reviewLinks";
 import RelatedGuides, { GUIDES } from "@/components/RelatedGuides";
 
@@ -335,6 +336,12 @@ export default async function CompanyPage({ params }: Props) {
         <div className="mt-10 p-6 bg-gradient-to-br from-[var(--color-primary-light)] to-white rounded-2xl border border-[var(--color-primary)] text-center">
           <h3 className="font-bold text-xl text-[var(--color-text)] mb-2">{company.name}で無料見積もりを依頼する</h3>
           <p className="text-sm text-[var(--color-text-sub)] mb-4">サービスによっては、依頼後に複数の会社から連絡が来ます。連絡の方法やキャンセルの条件は、各社の公式サイトでご確認ください</p>
+          {affiliateLinks[company.slug] ? (
+          <div
+            className="[&_a]:inline-flex [&_a]:items-center [&_a]:gap-2 [&_a]:px-8 [&_a]:py-4 [&_a]:bg-[var(--color-secondary)] hover:[&_a]:bg-[var(--color-secondary-dark)] [&_a]:text-white [&_a]:font-bold [&_a]:rounded-xl [&_a]:text-lg"
+            dangerouslySetInnerHTML={{ __html: affiliateLinks[company.slug] }}
+          />
+          ) : (
           <a
             href={company.officialUrl}
             target="_blank"
@@ -343,6 +350,7 @@ export default async function CompanyPage({ params }: Props) {
           >
             公式サイトへ（無料）
           </a>
+          )}
           <p className="mt-2 text-xs text-[var(--color-text-muted)]">PR・外部サイトへ移動します</p>
         </div>
         )}
