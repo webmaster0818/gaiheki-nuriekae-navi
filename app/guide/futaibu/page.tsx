@@ -146,6 +146,8 @@ export default function Page() {
         { href: "/guide/sealing/", title: "シーリングの打ち替えと増し打ち", desc: "工法の違いと確認事項" },
         { href: "/guide/shutter-tosou/", title: "シャッターの塗装", desc: "塗れる種類・塗れない種類と再塗装の目安" },
         { href: "/guide/kiso-tosou/", title: "住宅の基礎の塗装", desc: "目的と基礎専用塗料3製品の比較" },
+        { href: "/guide/nokiten-tosou/", title: "軒天の塗装", desc: "軒天専用塗料4製品の比較と下塗りを省ける条件" },
+        { href: "/guide/amadoi-tosou/", title: "雨樋の塗装", desc: "塗装できる雨樋・できない雨樋と下地処理" },
         { href: "/guide/roof-wall/", title: "外壁と屋根の塗装を同時に行う場合", desc: "足場の共用・工程・屋根材ごとの注意" },
         { href: "/paint/product/fine-urethane-u100/", title: "ファインウレタンU100", desc: "外壁・鉄部・木部に適用できるウレタン塗料" },
         { href: "/guide/contract/", title: "契約前に確認する書類", desc: "見積書・契約書・約款の確認項目" },
