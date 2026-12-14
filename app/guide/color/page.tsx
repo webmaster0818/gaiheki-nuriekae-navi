@@ -152,6 +152,7 @@ export default function Page() {
         { href: "/trouble/discoloration/", title: "外壁の色あせ・変色", desc: "原因と塗り替え時期" },
         { href: "/paint/comparison/", title: "塗料4種類の比較", desc: "耐用年数と特徴から選ぶ" },
         { href: "/paint/tsuya/", title: "艶あり・艶なしの違い", desc: "艶と耐久性、製品ごとに選べる艶" },
+        { href: "/paint/tasai-moyo/", title: "多彩模様塗料とは", desc: "外壁用2製品の塗装仕様と施工上の注意" },
         { href: "/guide/construction-flow/", title: "工事の流れと生活への影響", desc: "着工前の準備と色の最終確認" },
         { href: "/guide/season/", title: "外壁塗装に適した時期", desc: "気温・湿度の施工条件" },
       ]}
