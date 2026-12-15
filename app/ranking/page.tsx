@@ -297,7 +297,7 @@ export default function RankingPage() {
         </div>
         <RelatedGuides
           title="業者を選ぶ際の関連ガイド"
-          items={[GUIDES.contractorCheck, GUIDES.warranty, GUIDES.contract, GUIDES.compare]}
+          items={[GUIDES.contractorCheck, GUIDES.warranty, GUIDES.contract, GUIDES.compare, GUIDES.dokoNiTanomu, GUIDES.aimitsumori]}
         />
       </main>
       <SiteFooter />

@@ -33,4 +33,8 @@ export const GUIDES = {
   sealing: { href: "/guide/sealing/", title: "シーリングの打ち替えと増し打ちの違い", desc: "工法・費用の目安と見積書の確認事項" },
   loan: { href: "/guide/loan/", title: "外壁塗装のローン", desc: "公的融資の金利・返済額と住宅ローン控除の条件" },
   diy: { href: "/guide/diy/", title: "外壁塗装のDIY", desc: "塗れる範囲・必要な塗料の量と石綿の確認" },
+  aimitsumori: { href: "/guide/aimitsumori/", title: "外壁塗装の相見積もり", desc: "社数の目安と比較表の作り方" },
+  dokoNiTanomu: { href: "/guide/doko-ni-tanomu/", title: "外壁塗装はどこに頼む", desc: "依頼先の種類と選び方" },
+  gaihekiShuri: { href: "/cost/gaiheki-shuri/", title: "外壁修理の費用", desc: "工法別の見積事例と足場代" },
+  kisoHibiware: { href: "/trouble/kiso-hibiware/", title: "基礎のひび割れ", desc: "幅の目安と原因、補修費用" },
 } satisfies Record<string, RelatedGuide>;

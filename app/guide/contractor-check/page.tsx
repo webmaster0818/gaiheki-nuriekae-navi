@@ -147,6 +147,7 @@ export default function Page() {
       related={[
         { href: "/guide/door-to-door/", title: "訪問営業への対応方法", desc: "契約前の確認とクーリング・オフ" },
         { href: "/guide/contract/", title: "契約前に確認する書類", desc: "見積書・契約書・約款と見積チェック" },
+        { href: "/guide/doko-ni-tanomu/", title: "外壁塗装はどこに頼む", desc: "依頼先の種類と選び方" },
         { href: "/guide/warranty/", title: "外壁塗装の保証", desc: "保証書とリフォーム瑕疵保険" },
         { href: "/guide/fire-insurance/", title: "火災保険を使う勧誘への注意", desc: "国民生活センターの注意喚起" },
         { href: "/ranking/", title: "外壁塗装業者ランキング", desc: "掲載サービスの比較一覧" },
