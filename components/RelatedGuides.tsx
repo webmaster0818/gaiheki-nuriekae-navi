@@ -36,5 +36,6 @@ export const GUIDES = {
   aimitsumori: { href: "/guide/aimitsumori/", title: "外壁塗装の相見積もり", desc: "社数の目安と比較表の作り方" },
   dokoNiTanomu: { href: "/guide/doko-ni-tanomu/", title: "外壁塗装はどこに頼む", desc: "依頼先の種類と選び方" },
   gaihekiShuri: { href: "/cost/gaiheki-shuri/", title: "外壁修理の費用", desc: "工法別の見積事例と足場代" },
+  yogore: { href: "/guide/gaiheki-yogore/", title: "外壁の汚れの落とし方", desc: "汚れの種類別の洗剤と外壁材別の注意点" },
   kisoHibiware: { href: "/trouble/kiso-hibiware/", title: "基礎のひび割れ", desc: "幅の目安と原因、補修費用" },
 } satisfies Record<string, RelatedGuide>;
