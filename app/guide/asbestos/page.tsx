@@ -159,6 +159,7 @@ export default function Page() {
         { href: "/guide/construction-flow/", title: "工事の流れと生活への影響", desc: "高圧洗浄・下地補修の工程" },
         { href: "/guide/roof-wall/", title: "外壁と屋根の塗装を同時に行う場合", desc: "化粧スレートと石綿・屋根材ごとの注意" },
         { href: "/cost/price/", title: "外壁塗装の費用・相場", desc: "費用の内訳の考え方" },
+        { href: "/guide/diy/", title: "外壁塗装のDIY", desc: "塗れる範囲と必要な塗料の量" },
         { href: "/trouble/peeling/", title: "塗装の剥がれ・膨れ", desc: "症状の原因と対策" },
         { href: "/material/fukitsuke-tile/", title: "吹き付けタイルとは", desc: "石綿を含む製品の販売期間と塗り替えの注意点" },
       ]}

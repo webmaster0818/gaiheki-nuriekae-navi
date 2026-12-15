@@ -31,4 +31,6 @@ export const GUIDES = {
   color: { href: "/guide/color/", title: "外壁塗装の色の選び方", desc: "色見本の見方と景観計画の色彩基準" },
   roofWall: { href: "/guide/roof-wall/", title: "外壁と屋根の塗装を同時に行う場合", desc: "足場の共用・工程・屋根材ごとの注意" },
   sealing: { href: "/guide/sealing/", title: "シーリングの打ち替えと増し打ちの違い", desc: "工法・費用の目安と見積書の確認事項" },
+  loan: { href: "/guide/loan/", title: "外壁塗装のローン", desc: "公的融資の金利・返済額と住宅ローン控除の条件" },
+  diy: { href: "/guide/diy/", title: "外壁塗装のDIY", desc: "塗れる範囲・必要な塗料の量と石綿の確認" },
 } satisfies Record<string, RelatedGuide>;

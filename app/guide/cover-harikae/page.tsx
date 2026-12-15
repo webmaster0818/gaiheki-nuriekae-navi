@@ -256,6 +256,7 @@ export default function Page() {
         { href: "/material/mortar/", title: "モルタル外壁の塗り替え", desc: "ひび割れ補修と弾性塗料" },
         { href: "/material/metal/", title: "金属サイディングのメンテナンス", desc: "水洗い・点検・塗り替えの目安" },
         { href: "/material/alc/", title: "ALC外壁の塗り替え", desc: "適した仕上げ塗材と注意点" },
+        { href: "/guide/gaiheki-maintenance/", title: "外壁のメンテナンス時期", desc: "外壁材別の点検と修繕の目安" },
         { href: "/guide/asbestos/", title: "石綿（アスベスト）の事前調査", desc: "対象となる工事と発注者が確認すること" },
         { href: "/guide/contract/", title: "契約前に確認する書類", desc: "見積書・契約書・約款の確認項目" },
       ]}

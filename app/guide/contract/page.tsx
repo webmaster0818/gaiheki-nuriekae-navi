@@ -173,6 +173,7 @@ export default function Page() {
         { href: "/guide/contractor-check/", title: "業者の確認方法", desc: "建設業許可と登録団体の調べ方" },
         { href: "/guide/door-to-door/", title: "訪問営業への対応方法", desc: "契約前の確認とクーリング・オフ" },
         { href: "/cost/price/", title: "外壁塗装の費用・相場", desc: "塗料別・面積別の目安と費用内訳" },
+        { href: "/guide/loan/", title: "外壁塗装のローン", desc: "公的融資の金利と返済額" },
         { href: "/guide/construction-flow/", title: "工事の流れと生活への影響", desc: "工程表で確認すべき事項" },
       ]}
     />
