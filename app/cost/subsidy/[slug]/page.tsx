@@ -64,7 +64,7 @@ export default async function WardSubsidyPage({ params }: Props) {
 
         <h1 className="mt-4 text-2xl md:text-3xl font-bold text-[var(--color-text)]">{w.h1}</h1>
         <p className="mt-2 text-xs text-[var(--color-text-muted)]">
-          {w.fiscalYear}・{org}公式サイトで{formatDate(w.checkedAt)}に確認
+          {w.fiscalYear}・{org}公式サイトで{formatDate(w.checkedAt)}に確認{w.statusCheckedAt !== w.checkedAt ? `（受付状況は${formatDate(w.statusCheckedAt)}に再確認）` : ""}
         </p>
 
         <section className="mt-5 p-5 bg-white border-2 border-[var(--color-primary)] rounded-xl">
@@ -74,7 +74,7 @@ export default async function WardSubsidyPage({ params }: Props) {
 
         <div className={`mt-4 p-4 rounded-xl border ${closed ? "bg-amber-50 border-amber-200" : "bg-[var(--color-bg-alt)] border-[var(--color-border)]"}`}>
           <p className={`text-sm font-bold ${closed ? "text-amber-800" : "text-[var(--color-text)]"}`}>
-            受付状況：{w.status}（{formatDate(w.checkedAt)}時点）
+            受付状況：{w.status}（{formatDate(w.statusCheckedAt)}時点）
           </p>
           <p className={`mt-1 text-sm ${closed ? "text-amber-800" : "text-[var(--color-text-sub)]"}`}>{w.statusNote}</p>
         </div>

@@ -22,6 +22,7 @@ type Props = {
   h1: string;
   lead: string;
   checkedAt: string;
+  statusCheckedAt?: string;
   groups: VerdictGroup[];
   rows: SubsidyRow[];
   pendingNote?: string;
@@ -46,7 +47,7 @@ export default function SubsidyListPage(p: Props) {
       <main className="max-w-4xl mx-auto px-4 py-6">
         <Breadcrumb items={[{ label: "助成金・補助金ガイド", href: "/cost/subsidy/" }, { label: p.breadcrumbLabel }]} />
         <h1 className="mt-4 text-2xl md:text-3xl font-bold text-[var(--color-text)]">{p.h1}</h1>
-        <p className="mt-2 text-xs text-[var(--color-text-muted)]">各自治体の公式サイトを{formatDate(p.checkedAt)}に確認</p>
+        <p className="mt-2 text-xs text-[var(--color-text-muted)]">各自治体の公式サイトを{formatDate(p.checkedAt)}に確認{p.statusCheckedAt ? `（受付状況は${formatDate(p.statusCheckedAt)}に再確認）` : ""}</p>
         <p className="mt-4 text-sm text-[var(--color-text-sub)] leading-relaxed">{p.lead}</p>
 
         <section className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">

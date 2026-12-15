@@ -3,11 +3,12 @@ import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Breadcrumb from "@/components/Breadcrumb";
+import wards from "@/data/subsidies-wards.json";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/cost/subsidy/" },
   title: "外壁塗装の助成金・補助金ガイド【2026年版】申請方法と注意点",
-  description: "外壁塗装に利用できる国・自治体の助成金・補助金をご説明します。申請条件・金額・申請方法・注意点を掲載しています。",
+  description: "外壁塗装・屋根塗装が対象になる自治体の助成金・補助金を、30市区の公式サイトで確認しました。2026年12月15日時点で受付中の9市区の補助率・上限額・締切と、塗料の条件、申請の時期を掲載しています。",
 };
 
 const nationalSubsidies = [
@@ -15,38 +16,67 @@ const nationalSubsidies = [
     name: "みらいエコ住宅2026事業（国土交通省）",
     amount: "40万〜100万円／戸",
     condition: "平成28年以前に新築された住宅で、外皮に面する開口部を有する居室において、事業が定める組み合わせの断熱改修（要件化工事）を行うこと。リフォームはすべての世帯が対象です。補助額は住宅の新築時期と工事内容によって異なります。",
-    note: "外壁塗装は補助対象工事のメニュー（開口部・躯体の断熱改修、エコ住宅設備の設置など）に含まれていません。交付申請の予約は遅くとも2026年11月16日まで、交付申請は遅くとも2026年12月31日までです（予算上限に達した時点で受付終了）。",
+    note: "外壁塗装は補助対象工事のメニュー（開口部・躯体の断熱改修、エコ住宅設備の設置など）に含まれていません。交付申請の予約は2026年11月16日までで、交付申請は遅くとも2026年12月31日までです（予算上限に達した時点で受付終了）。リフォーム分の補助金申請額は、予算に対して21%です（2026年12月15日時点の概算値）。",
   },
   {
     name: "先進的窓リノベ2026事業（環境省）",
     amount: "最大100万円／戸",
     condition: "ガラス交換・内窓設置・外窓交換のいずれかの工事（ドア交換のみは申請できません）",
-    note: "窓の断熱改修が対象です。外壁塗装と同じ時期に窓の工事を行う場合に検討できます。受付期間はみらいエコ住宅2026事業と同じです。",
-  },
-  {
-    name: "長期優良住宅化リフォーム推進事業",
-    amount: "補助率・上限額は公募要領をご確認ください",
-    condition: "耐震・省エネ等の複合的な性能向上リフォーム",
-    note: "外壁塗装を含む場合、対象になることがあります。",
+    note: "窓の断熱改修が対象です。外壁塗装と同じ時期に窓の工事を行う場合に検討できます。受付期間はみらいエコ住宅2026事業と同じで、補助金申請額は予算に対して46%です（2026年12月15日時点の概算値）。",
   },
 ];
 
-const localSubsidyInfo = [
+// 受付状況は data/subsidies-wards.json の status をそのまま使う（個別ページと食い違わせない）。ここには受付状況を書かない
+const wardDesc: Record<string, { part: string; desc: string; limit?: string }> = {
+  "ota-ku": { part: "外壁・屋根", desc: "助成対象額の10%・上限20万円。遮熱塗料に限る要件はなし", limit: "事前申込は2027年1月29日まで" },
+  "suginami-ku": { part: "外壁・屋根", desc: "高日射反射率塗装が対象経費の20%・合わせて上限15万円", limit: "2027年2月26日まで（工事と支払いの完了後に申請）" },
+  "sumida-ku": { part: "屋根全体、または屋根全体と壁全面", desc: "遮熱塗装が工事費用の10%・戸建て上限15万円", limit: "2027年2月26日まで" },
+  "katsushika-ku": { part: "外壁・屋根", desc: "高反射率塗装が屋根等又は壁で一律5万円、両方で10万円", limit: "2027年3月31日まで（着工4週間前までに事前協議）" },
+  "kawagoe-shi": { part: "外壁・屋根", desc: "改修工事費用（税抜）の5%・限度額5万円", limit: "2026年12月28日まで" },
+  "minato-ku": { part: "屋根・屋上のみ", desc: "材料費の全額か面積×2千円の低い方・区民は上限30万円", limit: "2027年1月29日まで" },
+  "shinjuku-ku": { part: "屋根・屋上のみ", desc: "高反射率塗装が1㎡あたり2,000円・上限20万円", limit: "第3期は2026年12月25日まで、第4期は2027年1月12日〜3月12日" },
+  "bunkyo-ku": { part: "屋根・屋上のみ", desc: "高日射反射率塗料が1㎡あたり2千円・上限40万円", limit: "設置日に応じた申請期間（予算に達し次第終了）" },
+  "koto-ku": { part: "屋根・屋上・ベランダ", desc: "高反射率塗装が1㎡あたり1,000円・上限20万円", limit: "2027年3月15日まで" },
+  "shinagawa-ku": { part: "外壁・屋根", desc: "遮熱性塗装、工事費用の10%・区民は上限20万円" },
+  "adachi-ku": { part: "戸建ての遮熱塗装", desc: "補助対象経費の3分の1・上限5万円" },
+  "setagaya-ku": { part: "屋根のみ", desc: "令和8年度は外壁塗装が対象外、屋根の高反射改修は1棟10万円" },
+  "chiyoda-ku": { part: "屋上・壁面", desc: "高反射率塗料・熱交換塗料、対象経費の50%・上限50万円" },
+  "kawaguchi-shi": { part: "外壁・屋根", desc: "工事費用の5%・上限10万円" },
+  "koshigaya-shi": { part: "外壁・屋根", desc: "対象経費の20%・上限10万円" },
+  "hachioji-shi": { part: "外壁・屋根", desc: "対象工事費の20%以内・上限5万円" },
+  "maebashi-shi": { part: "外壁・屋根の改修", desc: "工事費用の3分の1以内・上限10万円" },
+  "takasaki-shi": { part: "外壁・屋根", desc: "対象経費の30%・限度額20万円" },
+  "nagasaki-shi": { part: "外壁・屋根", desc: "遮熱・断熱性能のある塗料、対象経費の20%・上限10万円" },
+  "mito-shi": { part: "外壁・屋根", desc: "対象経費の10分の1・上限10万円" },
+  "nishinomiya-shi": { part: "外壁・屋根", desc: "工事経費の10%・最高15万円" },
+  "matsuyama-shi": { part: "外壁・屋根", desc: "補助対象工事の10%・上限20万円（加算あり）" },
+  "sasebo-shi": { part: "外壁・屋根", desc: "断熱・遮熱効果のある塗料、対象工事費の5分の1・最大20万円" },
+  "yamagata-shi": { part: "外壁・屋根", desc: "市補助タイプ（所得制限あり）、経費の50%・20万円限度" },
+  "akita-shi": { part: "外壁・屋根", desc: "5万円（中心市街地の対象区域は10万円）" },
+  "asahikawa-shi": { part: "外壁・屋根", desc: "維持保全型、100万円以上の工事で一律5万円" },
+  "morioka-shi": { part: "外壁・屋根", desc: "6万円分の電子商品券" },
+  "yokosuka-shi": { part: "外壁・屋根", desc: "65歳以上の方と同居が条件、一律10万円" },
+  "tokushima-shi": { part: "外壁", desc: "区分Aは対象工事費の12%・上限12万円" },
+  "yamaguchi-shi": { part: "外壁・屋根", desc: "工事金額の10%を商品券で支給" },
+};
+
+const order = Object.keys(wardDesc);
+const listed = [...wards].sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
+const openWards = listed.filter((w) => w.status === "受付中");
+const closedWards = listed.filter((w) => w.status !== "受付中");
+
+const paintTypes = [
   {
-    pref: "東京都内各区市町村",
-    example: "遮熱・断熱改修への助成（条件・金額は各区市町村による）",
+    title: "塗装工事が対象で、塗料の種類を限る記載がない制度",
+    desc: "大田区・川越市・高崎市・水戸市・松山市などは、対象工事に外壁や屋根の塗装を挙げています。大田区の助成対象工事一覧には、遮熱塗料に限る要件はありません。",
   },
   {
-    pref: "大阪府・市内各区",
-    example: "省エネ改修工事への助成（条件・金額は各自治体による）",
+    title: "遮熱・断熱などの塗料だけが対象の制度",
+    desc: "日射反射率（近赤外線領域）の基準は、杉並区・墨田区・江東区などが50%以上、港区が60%以上、葛飾区が70%以上です。長崎市と佐世保市は、遮熱・断熱の性能や効果のある塗料を条件にしています。同じ製品でも色によって反射率が変わるため、使う色の数値を塗料のカタログで確認します。",
   },
   {
-    pref: "神奈川県内各市町村",
-    example: "エコ改修助成として外壁断熱工事への助成がある（自治体ごとに異なる）",
-  },
-  {
-    pref: "全国の自治体",
-    example: "住宅リフォーム補助金（条件・対象工事・金額は自治体ごとに大きく異なる）",
+    title: "塗装を対象外にしている制度",
+    desc: "世田谷区は、令和8年度の補助で住宅の外壁塗装を対象外にしました。新潟市は公式サイトに「外壁や屋根の「塗装」に係る補助金はありません。」と記載しています。",
   },
 ];
 
@@ -54,29 +84,33 @@ const steps = [
   {
     step: "1",
     title: "お住まいの自治体の補助金を確認する",
-    desc: "自治体の公式サイトや窓口で「住宅リフォーム補助金」「省エネ改修補助金」を確認します。外壁塗装が対象となるかをご確認ください。",
+    desc: "自治体の公式サイトや窓口で、対象工事の一覧に「外壁の塗装」「屋根の塗装」があるか、塗料の条件があるかを確認します。",
   },
   {
     step: "2",
-    title: "補助金対応の業者を選ぶ",
-    desc: "補助金申請には特定の条件（登録業者・認定製品の使用など）が必要な場合があります。補助金申請に対応している業者を選ぶことをおすすめします。",
+    title: "条件に合う業者から見積もりを取る",
+    desc: "施工業者に条件を付ける制度があります。大田区・品川区は区内の業者、越谷市は市内に本社又は本店がある業者の施工が条件です。見積もりを取る前に確認します。",
   },
   {
     step: "3",
-    title: "工事前に申請する（事前申請が必要）",
-    desc: "多くの補助金は工事着工前の事前申請が必要です。工事後の申請では受付されない場合がほとんどです。",
+    title: "契約・着工の前に、申請の時期を確認する",
+    desc: "大田区・墨田区・川越市などは着工前の申請が必要で、先に着工すると対象外です。杉並区・新宿区・文京区は、工事と支払いが終わった後に申請します。",
   },
   {
     step: "4",
     title: "工事完了後に実績報告を行い、補助金を受領する",
-    desc: "工事完了後に実績報告書・写真・領収書などを提出し、審査通過後に補助金が支払われます。",
+    desc: "工事の完了後に、実績報告書・工事写真・領収書など自治体が指定する書類を提出します。施工前の写真を求める自治体もあるため、着工前に撮影しておきます。",
   },
 ];
 
 const faqs = [
   {
+    q: "屋根の塗装にも補助金はありますか？",
+    a: "あります。港区・新宿区・文京区は屋根・屋上だけを対象に、高反射率塗料などの塗装を助成しています。大田区・杉並区・葛飾区・川越市は、外壁と屋根の両方が対象です（2026年12月15日時点で受付中）。",
+  },
+  {
     q: "外壁塗装のみで補助金を受けられますか？",
-    a: "外壁塗装単独では補助金対象外の自治体がほとんどです。ただし断熱塗料・遮熱塗料を使った省エネ目的の外壁塗装や、他のリフォームと組み合わせる場合は対象になることがあります。",
+    a: "受けられる自治体があります。大田区・川越市・高崎市・水戸市などは、対象工事に外壁の塗装を挙げています。杉並区や葛飾区のように遮熱・高反射の塗料だけを対象にする自治体や、世田谷区（令和8年度）のように外壁塗装を対象外にする自治体もあります。",
   },
   {
     q: "補助金の申請を業者に任せても問題ありませんか？",
@@ -84,7 +118,7 @@ const faqs = [
   },
   {
     q: "確定申告（住宅ローン控除・リフォーム減税）は利用できますか？",
-    a: "外壁塗装単独では所得税の住宅ローン控除の対象外ですが、省エネ改修工事として省エネ促進税制（投資型減税）が適用できる場合があります。詳細は、税務署または税理士にご確認ください。",
+    a: "国税庁は、住宅ローン控除の対象になる増改築等として、増築・改築、建築基準法に規定する大規模の修繕・模様替え、一定の省エネ改修工事などを挙げており、「外壁塗装」という区分はありません。住宅ローンを使わない省エネ改修の控除は、居室の窓の改修工事、またはそれと併せて行う断熱工事が対象です（いずれも2026年12月15日に国税庁タックスアンサーで確認）。ご自身の工事が当てはまるかは、税務署または税理士にご確認ください。",
   },
 ];
 
@@ -101,10 +135,11 @@ export default function SubsidyPage() {
         />
 
         <h1 className="mt-4 text-2xl md:text-3xl font-bold text-[var(--color-text)]">
-          外壁塗装の助成金・補助金ガイド【2026年版】
+          外壁塗装・屋根塗装の助成金・補助金【2026年版】受付中の自治体と申請方法
         </h1>
+        <p className="mt-2 text-xs text-[var(--color-text-muted)]">受付状況の最終確認：2026年12月15日（各自治体の公式サイト）</p>
         <p className="mt-3 text-[var(--color-text-sub)] leading-relaxed">
-          当ページでは、外壁塗装に利用できる国・自治体の助成金・補助金をご説明します。条件を満たす場合、補助を受けられることがあります。
+          外壁塗装の補助金は、市区町村の住宅リフォーム助成や遮熱塗装の助成で受けられる場合があります。当サイトが公式サイトで確認した{listed.length}市区のうち、2026年12月15日時点で受付中なのは{openWards.length}市区です。外壁の塗装も対象なのは、大田区（10%・上限20万円）、杉並区（20%・上限15万円）、墨田区（屋根全体と合わせて10%・上限15万円）、葛飾区（5万円または10万円）、川越市（5%・上限5万円）です。国のみらいエコ住宅2026事業は、外壁塗装を補助対象工事に含めていません。
         </p>
 
         <div className="mt-4 p-4 bg-amber-50 border border-amber-200 rounded-xl">
@@ -119,9 +154,79 @@ export default function SubsidyPage() {
           </div>
         </div>
 
+        {/* 受付中（status は subsidies-wards.json） */}
+        <section className="mt-8">
+          <h2 className="text-xl font-bold text-[var(--color-text)] mb-4">受付中の自治体と補助額（2026年12月15日時点）</h2>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[640px] text-sm border border-[var(--color-border)] bg-white">
+              <thead>
+                <tr className="bg-[var(--color-bg-alt)] text-left">
+                  <th className="p-3 font-medium">自治体</th>
+                  <th className="p-3 font-medium">塗装の対象</th>
+                  <th className="p-3 font-medium">補助額</th>
+                  <th className="p-3 font-medium">締切</th>
+                </tr>
+              </thead>
+              <tbody>
+                {openWards.map((w) => (
+                  <tr key={w.slug} className="border-t border-[var(--color-border)] align-top">
+                    <th className="p-3 text-left font-bold whitespace-nowrap">
+                      <Link href={`/cost/subsidy/${w.slug}/`} className="text-[var(--color-primary)] hover:underline">{w.ward}</Link>
+                    </th>
+                    <td className="p-3 text-[var(--color-text-sub)]">{wardDesc[w.slug].part}</td>
+                    <td className="p-3 text-[var(--color-text-sub)]">{wardDesc[w.slug].desc}</td>
+                    <td className="p-3 text-[var(--color-text-sub)]">{wardDesc[w.slug].limit}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-2 text-xs text-[var(--color-text-muted)] leading-relaxed">
+            期間内でも、予算に達した時点で受付が終わる自治体があります。出典の公式ページは各自治体のページに掲載しています。個別ページのない中央区・目黒区・渋谷区などの制度は、東京23区の一覧に掲載しています。
+          </p>
+          <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {[
+              { href: "/cost/subsidy/tokyo-23ku/", title: "東京23区の外壁・屋根塗装の助成一覧", desc: "区ごとの対象・対象外と受付状況" },
+              { href: "/cost/subsidy/seirei-shi/", title: "政令指定都市20市の外壁塗装の助成一覧", desc: "塗装を対象外と明記している市など" },
+            ].map((l) => (
+              <Link key={l.href} href={l.href} className="block p-4 bg-white border border-[var(--color-border)] rounded-xl hover:border-[var(--color-primary)] transition-colors">
+                <span className="block font-bold text-sm text-[var(--color-text)]">{l.title}</span>
+                <span className="block mt-1 text-xs text-[var(--color-text-sub)]">{l.desc}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-10">
+          <h2 className="text-xl font-bold text-[var(--color-text)] mb-4">補助の対象になる塗装の条件</h2>
+          <div className="space-y-3">
+            {paintTypes.map((t) => (
+              <div key={t.title} className="p-4 bg-white border border-[var(--color-border)] rounded-xl">
+                <h3 className="font-bold text-sm text-[var(--color-text)]">{t.title}</h3>
+                <p className="mt-1 text-sm text-[var(--color-text-sub)] leading-relaxed">{t.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-10">
+          <h2 className="text-xl font-bold text-[var(--color-text)] mb-3">令和8年度の受付が終わった自治体</h2>
+          <p className="mb-4 text-sm text-[var(--color-text-sub)] leading-relaxed">
+            次の{closedWards.length}市区は、塗装などを対象にした令和8年度の受付を終えています。申込みの期間が短い自治体もあり、令和8年度は前橋市が5月11日〜6月10日、山形市の市補助タイプが4月20日〜24日と6月15日〜19日でした。来年度の実施は自治体ごとに異なり、千代田区は2027年3月下旬に公式ページで案内する予定、佐世保市は募集の予定がないとしています。
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {closedWards.map((w) => (
+              <Link key={w.slug} href={`/cost/subsidy/${w.slug}/`} className="block p-4 bg-white border border-[var(--color-border)] rounded-xl hover:border-[var(--color-primary)] transition-colors">
+                <span className="block font-bold text-sm text-[var(--color-text)]">{w.ward}の補助金（受付終了）</span>
+                <span className="block mt-1 text-xs text-[var(--color-text-sub)]">{wardDesc[w.slug].part}：{wardDesc[w.slug].desc}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
         {/* National subsidies */}
         <section className="mt-8">
-          <h2 className="text-xl font-bold text-[var(--color-text)] mb-4">国の補助金・支援制度</h2>
+          <h2 className="text-xl font-bold text-[var(--color-text)] mb-4">国の補助金は外壁塗装に使えるか</h2>
           <div className="space-y-4">
             {nationalSubsidies.map((s) => (
               <div key={s.name} className="bg-white border border-[var(--color-border)] rounded-xl p-5">
@@ -142,7 +247,7 @@ export default function SubsidyPage() {
             子育てエコホーム支援事業は、2024年12月31日で交付申請（予約を含む）の受付を終了しています。住宅省エネ2025キャンペーンの各事業（先進的窓リノベ2025事業・給湯省エネ2025事業など）は、2026年3月で事業を終了しました。
           </p>
           <p className="mt-2 text-xs text-[var(--color-text-muted)] leading-relaxed">
-            出典（2026年10月17日に公式サイトで確認）：
+            出典（2026年10月17日に公式サイトで確認、予算に対する申請額は12月15日に確認）：
             <a href="https://jutaku-shoene2026.mlit.go.jp/about/reform.html" target="_blank" rel="noopener noreferrer" className="text-[var(--color-primary)] hover:underline">住宅省エネ2026キャンペーン「リフォームについて」</a>
             ／
             <a href="https://mirai-eco2026.mlit.go.jp/reform/" target="_blank" rel="noopener noreferrer" className="text-[var(--color-primary)] hover:underline">みらいエコ住宅2026事業「リフォーム」</a>
@@ -151,68 +256,6 @@ export default function SubsidyPage() {
             ／
             <a href="https://jutaku-shoene2025.mlit.go.jp/" target="_blank" rel="noopener noreferrer" className="text-[var(--color-primary)] hover:underline">住宅省エネ2025キャンペーン</a>
           </p>
-        </section>
-
-        {/* Local subsidies */}
-        <section className="mt-10">
-          <h2 className="text-xl font-bold text-[var(--color-text)] mb-4">自治体の補助金（例）</h2>
-          <p className="text-sm text-[var(--color-text-sub)] mb-4">
-            多くの都道府県・市区町村で独自の住宅リフォーム補助金が設けられています。以下は一例です。
-          </p>
-          <div className="space-y-3">
-            {localSubsidyInfo.map((info) => (
-              <div key={info.pref} className="p-4 bg-[var(--color-bg-alt)] border border-[var(--color-border)] rounded-xl">
-                <div className="font-medium text-[var(--color-text)] text-sm mb-1">{info.pref}</div>
-                <div className="text-xs text-[var(--color-text-sub)]">{info.example}</div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Area pages (2026-11-01) */}
-        <section className="mt-10">
-          <h2 className="text-xl font-bold text-[var(--color-text)] mb-4">自治体別の塗装助成（公式サイトで確認済み）</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {[
-              { href: "/cost/subsidy/tokyo-23ku/", title: "東京23区の外壁・屋根塗装の助成一覧", desc: "区ごとの対象・対象外と受付状況" },
-              { href: "/cost/subsidy/seirei-shi/", title: "政令指定都市20市の外壁塗装の助成一覧", desc: "塗装を対象外と明記している市など" },
-              { href: "/cost/subsidy/ota-ku/", title: "大田区の住宅リフォーム助成", desc: "外壁・屋根塗装が対象、上限20万円" },
-              { href: "/cost/subsidy/suginami-ku/", title: "杉並区の高日射反射率塗装の助成", desc: "屋根・外壁合わせて上限15万円" },
-              { href: "/cost/subsidy/shinagawa-ku/", title: "品川区の住宅改善工事助成", desc: "遮熱性塗装、区民は上限20万円" },
-              { href: "/cost/subsidy/adachi-ku/", title: "足立区の省エネリフォーム補助金", desc: "遮熱塗装は上限5万円（令和8年度は受付終了）" },
-              { href: "/cost/subsidy/setagaya-ku/", title: "世田谷区のエコ住宅補助金", desc: "令和8年度は外壁塗装が対象外" },
-              { href: "/cost/subsidy/chiyoda-ku/", title: "千代田区のヒートアイランド対策助成", desc: "屋上・壁面の高反射率塗料、上限50万円" },
-              { href: "/cost/subsidy/minato-ku/", title: "港区の高反射率塗料等の助成", desc: "外壁は対象外、屋上・屋根は区民上限30万円" },
-              { href: "/cost/subsidy/shinjuku-ku/", title: "新宿区の高反射率塗装の補助", desc: "屋根・屋上が対象、上限20万円" },
-              { href: "/cost/subsidy/bunkyo-ku/", title: "文京区の高日射反射率塗料の助成", desc: "外壁は対象外、屋根・屋上の全面塗装は上限40万円" },
-              { href: "/cost/subsidy/sumida-ku/", title: "墨田区の遮熱塗装の助成", desc: "屋根全体と壁全面、戸建て上限15万円" },
-              { href: "/cost/subsidy/koto-ku/", title: "江東区の高反射率塗装の助成", desc: "屋根・屋上・ベランダが対象、上限20万円" },
-              { href: "/cost/subsidy/katsushika-ku/", title: "葛飾区のかつしかエコ助成金", desc: "屋根等又は壁で一律5万円、両方で10万円" },
-              { href: "/cost/subsidy/kawaguchi-shi/", title: "川口市の住宅リフォーム補助金", desc: "外壁の塗装が対象、工事費の5%・上限10万円（令和8年度は終了）" },
-              { href: "/cost/subsidy/kawagoe-shi/", title: "川越市の住宅改修補助金", desc: "外壁の塗装が対象、工事費の5%・上限5万円" },
-              { href: "/cost/subsidy/koshigaya-shi/", title: "越谷市の住宅・店舗改修促進補助金", desc: "外壁の塗装が対象、第2期は11月16日まで" },
-              { href: "/cost/subsidy/hachioji-shi/", title: "八王子市の居住環境整備補助金", desc: "屋根・外壁の塗装は上限5万円（令和8年度は受付終了）" },
-              { href: "/cost/subsidy/maebashi-shi/", title: "前橋市の住宅リフォーム補助金", desc: "外壁・屋根の改修、上限10万円（令和8年度は受付終了）" },
-              { href: "/cost/subsidy/takasaki-shi/", title: "高崎市の住環境改善助成事業", desc: "外壁・屋根の塗装、上限20万円（令和8年度は受付終了）" },
-              { href: "/cost/subsidy/nagasaki-shi/", title: "長崎市の快適住まいづくり支援費補助金", desc: "遮熱・断熱塗装、上限10万円（令和8年度は受付終了）" },
-              { href: "/cost/subsidy/sasebo-shi/", title: "佐世保市の住宅性能向上リフォーム支援事業", desc: "断熱・遮熱塗料の塗装、最大20万円（先着順・受付中）" },
-              { href: "/cost/subsidy/mito-shi/", title: "水戸市の安心住宅リフォーム支援補助金", desc: "屋根・外壁の塗装・防水、上限10万円（後期の申請期間は終了）" },
-              { href: "/cost/subsidy/nishinomiya-shi/", title: "西宮市の住宅リフォーム助成事業", desc: "屋根や外壁の塗装・防水、最高15万円（令和8年度は募集終了）" },
-              { href: "/cost/subsidy/matsuyama-shi/", title: "松山市のわが家のリフォーム応援事業", desc: "屋根・外壁の塗装、上限20万円＋加算（令和8年度は受付終了）" },
-              { href: "/cost/subsidy/yamagata-shi/", title: "山形市の住宅リフォーム総合支援事業", desc: "市補助タイプは塗装が対象、20万円限度（募集期間は終了）" },
-              { href: "/cost/subsidy/akita-shi/", title: "秋田市の住宅リフォーム支援事業", desc: "外装の塗装が対象、5万円（令和8年度は受付終了）" },
-              { href: "/cost/subsidy/asahikawa-shi/", title: "旭川市の住宅改修補助金", desc: "維持保全型で屋根・外壁の塗装、一律5万円（受付終了）" },
-              { href: "/cost/subsidy/morioka-shi/", title: "盛岡市のリフォーム支援事業2026", desc: "外壁の塗替え等、6万円分の電子商品券（受付終了）" },
-              { href: "/cost/subsidy/yokosuka-shi/", title: "横須賀市の高齢者住宅リフォーム補助金", desc: "65歳以上と同居、一律10万円（令和8年度は受付終了）" },
-              { href: "/cost/subsidy/tokushima-shi/", title: "徳島市の住宅リフォーム支援事業", desc: "外壁の張替え・塗装・補修、上限12万円（令和8年度は受付終了）" },
-              { href: "/cost/subsidy/yamaguchi-shi/", title: "山口市の安心快適住まいる助成事業", desc: "屋根・外壁の塗装、10%を商品券で（令和8年度は受付終了）" },
-            ].map((l) => (
-              <Link key={l.href} href={l.href} className="block p-4 bg-white border border-[var(--color-border)] rounded-xl hover:border-[var(--color-primary)] transition-colors">
-                <span className="block font-bold text-sm text-[var(--color-text)]">{l.title}</span>
-                <span className="block mt-1 text-xs text-[var(--color-text-sub)]">{l.desc}</span>
-              </Link>
-            ))}
-          </div>
         </section>
 
         {/* Application steps */}

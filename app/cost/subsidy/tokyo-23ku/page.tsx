@@ -15,6 +15,7 @@ export default function Tokyo23kuSubsidyPage() {
       h1={data.h1}
       lead={data.lead}
       checkedAt={data.checkedAt}
+      statusCheckedAt={data.statusCheckedAt}
       groups={data.groups}
       rows={data.rows}
       pendingNote={data.pendingNote || undefined}
