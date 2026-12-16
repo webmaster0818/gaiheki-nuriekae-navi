@@ -292,6 +292,10 @@ export default function ConstructionFlowGuidePage() {
               <span className="block font-bold text-[var(--color-text)]">外壁塗装の養生</span>
               <span className="block mt-1 text-xs text-[var(--color-text-sub)]">覆う場所と給湯器・換気扇の注意点</span>
             </Link>
+            <Link href="/guide/kinrin-aisatsu/" className="block p-4 bg-white border border-[var(--color-border)] rounded-xl hover:border-[var(--color-primary)] transition-colors">
+              <span className="block font-bold text-[var(--color-text)]">外壁塗装の近隣挨拶</span>
+              <span className="block mt-1 text-xs text-[var(--color-text-sub)]">伝える内容と隣地使用の通知</span>
+            </Link>
             <Link href="/guide/nioi/" className="block p-4 bg-white border border-[var(--color-border)] rounded-xl hover:border-[var(--color-primary)] transition-colors">
               <span className="block font-bold text-[var(--color-text)]">外壁塗装の臭い</span>
               <span className="block mt-1 text-xs text-[var(--color-text-sub)]">室内に入る経路と換気の方法</span>

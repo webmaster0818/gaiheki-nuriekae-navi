@@ -262,6 +262,10 @@ export default function DoorToDoorGuidePage() {
               <span className="block font-bold text-[var(--color-text)]">外壁塗装における足場の必要性</span>
               <span className="block mt-1 text-xs text-[var(--color-text-sub)]">「足場代無料」と提示された場合の確認事項</span>
             </Link>
+            <Link href="/guide/shippai/" className="block p-4 bg-white border border-[var(--color-border)] rounded-xl hover:border-[var(--color-primary)] transition-colors">
+              <span className="block font-bold text-[var(--color-text)]">外壁塗装の失敗例</span>
+              <span className="block mt-1 text-xs text-[var(--color-text-sub)]">契約前・工事中・完了後の確認</span>
+            </Link>
             <Link href="/guide/construction-flow/" className="block p-4 bg-white border border-[var(--color-border)] rounded-xl hover:border-[var(--color-primary)] transition-colors">
               <span className="block font-bold text-[var(--color-text)]">工事の流れと生活への影響</span>
               <span className="block mt-1 text-xs text-[var(--color-text-sub)]">契約前に工程表で確認すべき事項</span>
