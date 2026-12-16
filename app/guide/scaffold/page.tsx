@@ -237,6 +237,10 @@ export default function ScaffoldGuidePage() {
               <span className="block font-bold text-[var(--color-text)]">外壁塗装の工事の流れと生活への影響</span>
               <span className="block mt-1 text-xs text-[var(--color-text-sub)]">足場の設置から解体までの位置づけ</span>
             </Link>
+            <Link href="/guide/mesh-sheet/" className="block p-4 bg-white border border-[var(--color-border)] rounded-xl hover:border-[var(--color-primary)] transition-colors">
+              <span className="block font-bold text-[var(--color-text)]">外壁塗装のメッシュシート</span>
+              <span className="block mt-1 text-xs text-[var(--color-text-sub)]">足場を覆う決まりと強風時の確認</span>
+            </Link>
             <Link href="/guide/door-to-door/" className="block p-4 bg-white border border-[var(--color-border)] rounded-xl hover:border-[var(--color-primary)] transition-colors">
               <span className="block font-bold text-[var(--color-text)]">訪問営業への対応方法</span>
               <span className="block mt-1 text-xs text-[var(--color-text-sub)]">その場で契約しないための確認手順</span>

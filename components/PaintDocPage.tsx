@@ -47,7 +47,7 @@ export default function PaintDocPage({ doc, crumbs }: { doc: PaintDoc; crumbs: {
     title: s.title,
     intro: s.intro,
     blocks: s.blocks as GuideBlock[],
-    source: <SourceLine sources={s.source} checked={s.checked ?? doc.checked} />,
+    source: s.source.length ? <SourceLine sources={s.source} checked={s.checked ?? doc.checked} /> : undefined,
   }));
 
   if (doc.productLinks && doc.productLinks.length > 0) {

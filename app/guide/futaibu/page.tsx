@@ -145,6 +145,7 @@ export default function Page() {
         { href: "/guide/scaffold/", title: "外壁塗装の足場", desc: "足場の役割と確認事項" },
         { href: "/guide/sealing/", title: "シーリングの打ち替えと増し打ち", desc: "工法の違いと確認事項" },
         { href: "/guide/shutter-tosou/", title: "シャッターの塗装", desc: "塗れる種類・塗れない種類と再塗装の目安" },
+        { href: "/guide/hisashi-tosou/", title: "庇（ひさし）の塗装", desc: "素材別の工程と塗る前の点検" },
         { href: "/guide/mizukiri-tosou/", title: "水切りの塗装", desc: "塗り替えの時期と錆びた水切りの工程、塞がない隙間" },
         { href: "/guide/hafuita-tosou/", title: "破風板の塗装", desc: "費用の目安と塗り替え時期、塗装で直らない傷み" },
         { href: "/guide/amado-tosou/", title: "雨戸の塗装", desc: "素材別の塗料とシャッター交換の費用例" },
