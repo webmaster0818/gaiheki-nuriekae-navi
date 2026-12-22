@@ -296,6 +296,14 @@ export default function ConstructionFlowGuidePage() {
               <span className="block font-bold text-[var(--color-text)]">外壁塗装の近隣挨拶</span>
               <span className="block mt-1 text-xs text-[var(--color-text-sub)]">伝える内容と隣地使用の通知</span>
             </Link>
+            <Link href="/guide/ochadashi/" className="block p-4 bg-white border border-[var(--color-border)] rounded-xl hover:border-[var(--color-primary)] transition-colors">
+              <span className="block font-bold text-[var(--color-text)]">外壁塗装のお茶出し</span>
+              <span className="block mt-1 text-xs text-[var(--color-text-sub)]">飲み物の用意は誰の役割か、施主ができる配慮</span>
+            </Link>
+            <Link href="/guide/aircon/" className="block p-4 bg-white border border-[var(--color-border)] rounded-xl hover:border-[var(--color-primary)] transition-colors">
+              <span className="block font-bold text-[var(--color-text)]">外壁塗装とエアコン</span>
+              <span className="block mt-1 text-xs text-[var(--color-text-sub)]">使えない時間の確認と室外機の移動</span>
+            </Link>
             <Link href="/guide/nioi/" className="block p-4 bg-white border border-[var(--color-border)] rounded-xl hover:border-[var(--color-primary)] transition-colors">
               <span className="block font-bold text-[var(--color-text)]">外壁塗装の臭い</span>
               <span className="block mt-1 text-xs text-[var(--color-text-sub)]">室内に入る経路と換気の方法</span>

@@ -148,6 +148,7 @@ export default function Page() {
         { href: "/guide/hisashi-tosou/", title: "庇（ひさし）の塗装", desc: "素材別の工程と塗る前の点検" },
         { href: "/guide/mizukiri-tosou/", title: "水切りの塗装", desc: "塗り替えの時期と錆びた水切りの工程、塞がない隙間" },
         { href: "/guide/hafuita-tosou/", title: "破風板の塗装", desc: "費用の目安と塗り替え時期、塗装で直らない傷み" },
+        { href: "/guide/hafuita-bankin/", title: "破風板の板金", desc: "塗装・交換との選び方と覆う前の確認" },
         { href: "/guide/amado-tosou/", title: "雨戸の塗装", desc: "素材別の塗料とシャッター交換の費用例" },
         { href: "/guide/alumi-sash-tosou/", title: "アルミサッシの塗装", desc: "塗れる塗料と下塗りの考え方" },
         { href: "/guide/genkan-door-tosou/", title: "玄関ドアの塗装", desc: "木製・鉄製・アルミ製の塗料の選び方" },
