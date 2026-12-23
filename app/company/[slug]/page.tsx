@@ -172,7 +172,7 @@ export default async function CompanyPage({ params }: Props) {
           </div>
           {company.sources && company.sources.length > 0 && (
             <div className="mt-3 text-xs text-[var(--color-text-muted)]">
-              <p>出典（2026年10月16日に公式サイトで確認）：</p>
+              <p>出典（{company.sourcesCheckedAt ?? "2026年10月16日"}に公式サイトで確認）：</p>
               <ul className="mt-1 space-y-1">
                 {company.sources.map((s, i) => (
                   <li key={i}>
