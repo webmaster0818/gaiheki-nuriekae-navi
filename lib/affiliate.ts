@@ -7,4 +7,7 @@ export const affiliateLinks: Record<string, string> = {
   // もしも リショップナビ外壁塗装（p_id=1819）2026-12-14 設置
   "reshop-navi":
     '<a href="https://af.moshimo.com/af/c/click?a_id=5984675&p_id=1819&pc_id=3498&pl_id=25467" rel="nofollow sponsored noopener" referrerpolicy="no-referrer-when-downgrade" attributionsrc>リショップナビ外壁塗装の公式サイトで無料見積もり</a><img src="//i.moshimo.com/af/i/impression?a_id=5984675&p_id=1819&pc_id=3498&pl_id=25467" width="1" height="1" style="border:none;" loading="lazy">',
+  // felmat ヌリカエ（1981）2026-12-23 設置
+  nurikae:
+    '<a href="https://t.felmat.net/fmcl?ak=Q1981Q.1.K39958H.E138229B" target="_blank" rel="nofollow sponsored noopener">ヌリカエの公式サイトで無料見積もり</a><img src="https://t.felmat.net/fmimp/Q1981Q.K39958H.E138229B" width="1" height="1" alt="" style="border:none;" />',
 };
