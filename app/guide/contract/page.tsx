@@ -126,6 +126,10 @@ export default function Page() {
                   で公開しています。業者の契約書に必要な項目が記載されているかを照らし合わせる資料として利用できます。
                 </>,
                 <>
+                  会社紹介サービスを利用した場合も、工事の契約は紹介された工事会社と結びます。利用規約の内容は
+                  <In href="/company/nurikae/">ヌリカエの評判とデメリットのページ</In>に掲載しています。
+                </>,
+                <>
                   工程表の確認事項は<In href="/guide/construction-flow/">工事の流れのページ</In>、保証書の確認事項は
                   <In href="/guide/warranty/">保証のページ</In>、訪問販売の契約については
                   <In href="/guide/door-to-door/">訪問営業への対応のページ</In>でご説明しています。

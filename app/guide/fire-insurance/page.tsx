@@ -102,6 +102,10 @@ export default function Page() {
                   症状ごとの緊急度は<In href="/trouble/crack/">ひび割れ</In>や<In href="/trouble/rain-leak/">雨漏り</In>のページ、業者の確認方法は
                   <In href="/guide/contractor-check/">業者の確認方法のページ</In>に掲載しています。
                 </>,
+                <>
+                  複数社の見積もりを取る方法の一つに、会社紹介サービスがあります。紹介される会社の数と断り方は
+                  <In href="/company/nurikae/">ヌリカエの口コミ・評判のページ</In>に掲載しています。
+                </>,
               ],
             },
           ],

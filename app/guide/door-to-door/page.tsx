@@ -211,6 +211,11 @@ export default function DoorToDoorGuidePage() {
               </li>
             ))}
           </ul>
+          <p className="mt-4 text-sm text-[var(--color-text-sub)] leading-relaxed">
+            ほかの会社の見積もりを取る方法の一つに会社紹介サービスがあります。紹介の仕組みと断り方は
+            <Link href="/company/nurikae/" className="text-[var(--color-primary)] hover:underline mx-1">ヌリカエの評判と断り方のページ</Link>
+            に掲載しています。
+          </p>
         </section>
 
         <section id="coolingoff" className="mt-10 scroll-mt-20">

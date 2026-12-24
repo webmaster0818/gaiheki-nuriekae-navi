@@ -312,6 +312,19 @@ export default async function CompanyPage({ params }: Props) {
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
         )}
 
+        {slug === "nurikae" && (
+          <RelatedGuides
+            title="見積もりの依頼から契約までに確認するページ"
+            items={[
+              { href: "/compare/nurikae-vs-gaiheki-madoguchi/", title: "ヌリカエと外壁塗装の窓口の比較", desc: "紹介の仕組み・紹介社数・保証など2社の違い" },
+              { href: "/guide/aimitsumori/", title: "外壁塗装の相見積もり", desc: "社数の目安と比較表の作り方" },
+              { href: "/guide/contractor-check/", title: "業者の確認方法", desc: "紹介された会社の建設業許可と登録団体の調べ方" },
+              { href: "/guide/contract/", title: "契約前に確認する書類", desc: "見積書・契約書・約款の確認項目" },
+              { href: "/guide/door-to-door/", title: "外壁塗装の訪問営業への対応", desc: "断り方とクーリング・オフの条件・相談窓口" },
+            ]}
+          />
+        )}
+
         {(slug === "gaiso" || slug === "protimes") && (
           <RelatedGuides items={[GUIDES.compare, GUIDES.warranty, GUIDES.contractorCheck]} />
         )}

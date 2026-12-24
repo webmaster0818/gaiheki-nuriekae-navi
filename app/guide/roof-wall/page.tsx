@@ -213,6 +213,9 @@ export default function Page() {
                   <In href="/cost/price/">費用・相場のページ</In>に掲載しています。訪問営業で屋根の無料点検を持ちかけられた場合の対応は
                   <In href="/guide/door-to-door/">訪問営業への対応のページ</In>でご説明しています。
                 </>,
+                <>
+                  外壁と屋根の塗装会社を紹介するサービスの例は<In href="/company/nurikae/">ヌリカエの口コミ・評判のページ</In>に掲載しています。
+                </>,
               ],
             },
           ],
