@@ -136,7 +136,7 @@ export default async function ReviewPage({ params }: Props) {
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-xs text-text-muted">{r.infoSource}</p>
+        <p className="mt-3 text-xs text-text-muted break-words">{r.infoSource}</p>
       </section>
 
       {/* Reviews / testimonials */}
