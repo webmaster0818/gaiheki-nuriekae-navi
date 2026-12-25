@@ -146,7 +146,7 @@ export default async function WardSubsidyPage({ params }: Props) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {others.map((o) => (
               <Link key={o.slug} href={`/cost/subsidy/${o.slug}/`} className="block p-4 bg-white border border-[var(--color-border)] rounded-xl hover:border-[var(--color-primary)] transition-colors">
-                <span className="block font-bold text-sm text-[var(--color-text)]">{o.ward}（{o.status}）</span>
+                <span className="block font-bold text-sm text-[var(--color-text)]">{o.ward}（{o.status}{o.status === "受付中" ? `・${formatDate(o.statusCheckedAt)}時点` : ""}）</span>
                 <span className="block mt-1 text-xs text-[var(--color-text-sub)]">{o.program}</span>
               </Link>
             ))}
