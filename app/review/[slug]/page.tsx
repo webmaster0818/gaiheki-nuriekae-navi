@@ -243,6 +243,19 @@ export default async function ReviewPage({ params }: Props) {
         </p>
       )}
 
+      {slug === "reshop-navi" && (
+        <div className="mb-10 text-sm leading-7 text-text-secondary">
+          <p className="mb-2 font-bold">申し込む前にあわせて確認できるページ</p>
+          <ul className="list-disc pl-5 space-y-1">
+            <li><Link href="/company/reshop-navi/" className="text-primary hover:underline">リショップナビ外壁塗装の運営会社と紹介の仕組み</Link></li>
+            <li><Link href="/review/gaiheki-madoguchi/" className="text-primary hover:underline">同じ紹介サービスの「外壁塗装の窓口」の評判・口コミ</Link></li>
+            <li><Link href="/guide/aimitsumori/" className="text-primary hover:underline">相見積もりの社数の目安と比較表の作り方</Link></li>
+            <li><Link href="/guide/contractor-check/" className="text-primary hover:underline">紹介された会社の建設業許可・登録団体の調べ方</Link></li>
+            <li><Link href="/guide/contract/" className="text-primary hover:underline">契約前に確認する見積書・契約書・約款</Link></li>
+          </ul>
+        </div>
+      )}
+
       {/* 都道府県別の店舗数・加盟店数ページへの導線（2026-11-02） */}
       {vendorShops
         .filter((v) => v.slug === slug)
