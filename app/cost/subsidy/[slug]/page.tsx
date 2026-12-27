@@ -74,7 +74,7 @@ export default async function WardSubsidyPage({ params }: Props) {
 
         <div className={`mt-4 p-4 rounded-xl border ${closed ? "bg-amber-50 border-amber-200" : "bg-[var(--color-bg-alt)] border-[var(--color-border)]"}`}>
           <p className={`text-sm font-bold ${closed ? "text-amber-800" : "text-[var(--color-text)]"}`}>
-            受付状況：{w.status}（{formatDate(w.statusCheckedAt)}時点）
+            受付状況：{w.status}{w.status === "受付中" || closed ? `（${formatDate(w.statusCheckedAt)}時点）` : ""}
           </p>
           <p className={`mt-1 text-sm ${closed ? "text-amber-800" : "text-[var(--color-text-sub)]"}`}>{w.statusNote}</p>
         </div>
@@ -146,7 +146,7 @@ export default async function WardSubsidyPage({ params }: Props) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {others.map((o) => (
               <Link key={o.slug} href={`/cost/subsidy/${o.slug}/`} className="block p-4 bg-white border border-[var(--color-border)] rounded-xl hover:border-[var(--color-primary)] transition-colors">
-                <span className="block font-bold text-sm text-[var(--color-text)]">{o.ward}（{o.status}{o.status === "受付中" ? `・${formatDate(o.statusCheckedAt)}時点` : ""}）</span>
+                <span className="block font-bold text-sm text-[var(--color-text)]">{o.ward}{o.status === "受付中" ? `（受付中・${formatDate(o.statusCheckedAt)}時点）` : o.status === "受付終了" ? "（受付終了）" : `：${o.status}`}</span>
                 <span className="block mt-1 text-xs text-[var(--color-text-sub)]">{o.program}</span>
               </Link>
             ))}

@@ -8,7 +8,7 @@ import wards from "@/data/subsidies-wards.json";
 export const metadata: Metadata = {
   alternates: { canonical: "/cost/subsidy/" },
   title: "外壁塗装の助成金・補助金ガイド【2026年版】申請方法と注意点",
-  description: "外壁塗装・屋根塗装が対象になる自治体の助成金・補助金を、30市区の公式サイトで確認しました。2026年12月25日までの確認で受付中だった9市区の補助率・上限額・締切と、塗料の条件、申請の時期を掲載しています。",
+  description: "外壁塗装・屋根塗装が対象になる自治体の助成金・補助金を、30市区の公式サイトで確認しました。2026年12月25日までの確認で受付中だった8市区の補助率・上限額・締切と、塗料の条件、申請の時期を掲載しています。",
 };
 
 const nationalSubsidies = [
@@ -63,7 +63,9 @@ const wardDesc: Record<string, { part: string; desc: string; limit?: string }> =
 const order = Object.keys(wardDesc);
 const listed = [...wards].sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
 const openWards = listed.filter((w) => w.status === "受付中");
-const closedWards = listed.filter((w) => w.status !== "受付中");
+const closedWards = listed.filter((w) => w.status === "受付終了");
+// 期と期の間で受付が止まっている自治体（status に次の受付の時期を書く）
+const betweenWards = listed.filter((w) => w.status !== "受付中" && w.status !== "受付終了");
 
 const paintTypes = [
   {
@@ -139,7 +141,7 @@ export default function SubsidyPage() {
         </h1>
         <p className="mt-2 text-xs text-[var(--color-text-muted)]">受付状況の最終確認：2026年12月25日（港区・新宿区・文京区・川越市は12月22日。各自治体の公式サイト）</p>
         <p className="mt-3 text-[var(--color-text-sub)] leading-relaxed">
-          外壁塗装の補助金は、市区町村の住宅リフォーム助成や遮熱塗装の助成で受けられる場合があります。当サイトが公式サイトで確認した{listed.length}市区のうち、2026年12月25日までの確認で受付中だったのは{openWards.length}市区です。外壁の塗装も対象なのは、大田区（10%・上限20万円）、杉並区（20%・上限15万円）、墨田区（屋根全体と合わせて10%・上限15万円）、葛飾区（5万円または10万円）、川越市（5%・上限5万円。後期の受付期間は2026年12月28日まで）です。国のみらいエコ住宅2026事業は、外壁塗装を補助対象工事に含めていません。
+          外壁塗装の補助金は、市区町村の住宅リフォーム助成や遮熱塗装の助成で受けられる場合があります。当サイトが公式サイトで確認した{listed.length}市区のうち、2026年12月25日までの確認で受付中だったのは{openWards.length}市区です（期と期の間で受付が止まっている新宿区を除く）。外壁の塗装も対象なのは、大田区（10%・上限20万円）、杉並区（20%・上限15万円）、墨田区（屋根全体と合わせて10%・上限15万円）、葛飾区（5万円または10万円）、川越市（5%・上限5万円。後期の受付期間は2026年12月28日まで）です。国のみらいエコ住宅2026事業は、外壁塗装を補助対象工事に含めていません。
         </p>
 
         <div className="mt-4 p-4 bg-amber-50 border border-amber-200 rounded-xl">
@@ -181,6 +183,12 @@ export default function SubsidyPage() {
               </tbody>
             </table>
           </div>
+          {betweenWards.map((w) => (
+            <p key={w.slug} className="mt-3 text-sm text-[var(--color-text-sub)] leading-relaxed">
+              <Link href={`/cost/subsidy/${w.slug}/`} className="text-[var(--color-primary)] hover:underline">{w.ward}</Link>
+              （{wardDesc[w.slug].part}・{wardDesc[w.slug].desc}）は現在、受付の期間外です。{wardDesc[w.slug].limit}。
+            </p>
+          ))}
           <p className="mt-2 text-xs text-[var(--color-text-muted)] leading-relaxed">
             期間内でも、予算に達した時点で受付が終わる自治体があります。出典の公式ページは各自治体のページに掲載しています。個別ページのない中央区・目黒区・渋谷区などの制度は、東京23区の一覧に掲載しています。
           </p>
