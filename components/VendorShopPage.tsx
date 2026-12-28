@@ -43,6 +43,13 @@ export default function VendorShopPage({ v }: { v: VendorShop }) {
               {v.countLabel}が0の都道府県：{zero.join("・")}
             </p>
           )}
+          {v.path === "kameiten" && (
+            <p className="mt-2 text-sm text-[var(--color-text-sub)] leading-relaxed">
+              紹介の仕組みと、加盟する施工店の費用・審査は
+              <Link href={`/company/${v.slug}/`} className="text-[var(--color-primary)] underline">{v.name}の会社情報</Link>
+              に掲載しています。
+            </p>
+          )}
         </section>
 
         <section className="mt-8">
