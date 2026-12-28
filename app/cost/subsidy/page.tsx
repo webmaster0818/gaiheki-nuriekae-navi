@@ -16,13 +16,13 @@ const nationalSubsidies = [
     name: "みらいエコ住宅2026事業（国土交通省）",
     amount: "40万〜100万円／戸",
     condition: "平成28年以前に新築された住宅で、外皮に面する開口部を有する居室において、事業が定める組み合わせの断熱改修（要件化工事）を行うこと。リフォームはすべての世帯が対象です。補助額は住宅の新築時期と工事内容によって異なります。",
-    note: "外壁塗装は補助対象工事のメニュー（開口部・躯体の断熱改修、エコ住宅設備の設置など）に含まれていません。交付申請の予約は2026年11月16日までで、交付申請は遅くとも2026年12月31日までです（予算上限に達した時点で受付終了）。リフォーム分の補助金申請額は、予算に対して28%です（2026年12月25日午前0時時点）。",
+    note: "外壁塗装は補助対象工事のメニュー（開口部・躯体の断熱改修、エコ住宅設備の設置など）に含まれていません。交付申請の予約は2026年11月16日までで、交付申請は遅くとも2026年12月31日までです（予算上限に達した時点で受付終了）。リフォーム分の補助金申請額は、予算に対して31%です（2026年12月28日午前0時時点）。",
   },
   {
     name: "先進的窓リノベ2026事業（環境省）",
     amount: "最大100万円／戸",
     condition: "ガラス交換・内窓設置・外窓交換のいずれかの工事（ドア交換のみは申請できません）",
-    note: "窓の断熱改修が対象です。外壁塗装と同じ時期に窓の工事を行う場合に検討できます。受付期間はみらいエコ住宅2026事業と同じで、補助金申請額は予算に対して52%です（2026年12月25日午前0時時点）。",
+    note: "窓の断熱改修が対象です。外壁塗装と同じ時期に窓の工事を行う場合に検討できます。交付申請は遅くとも2026年12月31日までです（予算上限に達した時点で受付終了）。補助金申請額は予算に対して55%です（2026年12月28日午前0時時点）。",
   },
 ];
 
@@ -255,10 +255,12 @@ export default function SubsidyPage() {
             子育てエコホーム支援事業は、2024年12月31日で交付申請（予約を含む）の受付を終了しています。住宅省エネ2025キャンペーンの各事業（先進的窓リノベ2025事業・給湯省エネ2025事業など）は、2026年3月で事業を終了しました。
           </p>
           <p className="mt-2 text-xs text-[var(--color-text-muted)] leading-relaxed">
-            出典（2026年10月17日に公式サイトで確認、交付申請の期限と予算に対する申請額は12月25日に確認）：
+            出典（2026年10月17日に公式サイトで確認、交付申請の期限と予算に対する申請額は12月28日に確認）：
             <a href="https://jutaku-shoene2026.mlit.go.jp/about/reform.html" target="_blank" rel="noopener noreferrer" className="text-[var(--color-primary)] hover:underline">住宅省エネ2026キャンペーン「リフォームについて」</a>
             ／
             <a href="https://mirai-eco2026.mlit.go.jp/reform/" target="_blank" rel="noopener noreferrer" className="text-[var(--color-primary)] hover:underline">みらいエコ住宅2026事業「リフォーム」</a>
+            ／
+            <a href="https://window-renovation2026.env.go.jp/news/2026120101.html" target="_blank" rel="noopener noreferrer" className="text-[var(--color-primary)] hover:underline">先進的窓リノベ2026事業「交付申請の受付終了について」</a>
             ／
             <a href="https://kosodate-ecohome.mlit.go.jp/" target="_blank" rel="noopener noreferrer" className="text-[var(--color-primary)] hover:underline">子育てエコホーム支援事業</a>
             ／
