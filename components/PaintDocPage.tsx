@@ -4,7 +4,8 @@ import companies from "@/data/companies.json";
 // /paint/product/[slug]/ と /paint/maker/[slug]/ の共通描画（data/paint-products.json・data/paint-makers.json）
 // 本文は各メーカー公式ページの記載のみ。出典は節ごとに確認日つきで表示する。
 
-export type DocSource = { label: string; url: string };
+// url を省くと、リンクにせず文字だけで出す（直リンクを控えてほしいとしているサイト用）
+export type DocSource = { label: string; url?: string };
 export type DocBlock =
   | { kind: "text"; paras: string[] }
   | { kind: "list"; items: { h: string; b: string }[] }
@@ -31,9 +32,9 @@ function SourceLine({ sources, checked }: { sources: DocSource[]; checked: strin
     <>
       出典：
       {sources.map((s, i) => (
-        <span key={s.url}>
+        <span key={s.url ?? s.label}>
           {i > 0 && "、"}
-          <Src href={s.url}>{s.label}</Src>
+          {s.url ? <Src href={s.url}>{s.label}</Src> : s.label}
         </span>
       ))}
       （{checked}確認）
