@@ -102,6 +102,14 @@ export default async function PaintPage({ params }: Props) {
           」の塗料別の価格表によります（下塗り・中塗り・上塗りの材料費と施工費を含む税込の金額・2026年8月時点。2026年12月30日確認）。セラミック塗料の耐用年数と単価は、この価格表に載っていないため記載していません。
         </p>
 
+        {["silicon", "fluorine", "urethane"].includes(slug) && (
+          <p className="mt-2 text-xs text-[var(--color-text-muted)]">
+            耐候性塗料の等級は、国土交通省「
+            <a href="https://www.mlit.go.jp/gobuild/content/001888823.pdf" target="_blank" rel="noopener noreferrer" className="text-[var(--color-primary)] hover:underline">公共建築改修工事標準仕様書（建築工事編）令和7年版</a>
+            」（PDF）表4.5.2・4.5.3・表7.8.3によります（2026年12月30日確認）。官庁の建物の工事に使う基準で、市販の塗料がすべてこの等級にあてはまるわけではありません。
+          </p>
+        )}
+
         {slug === "comparison" && (
           <section className="mt-10">
             <h2 className="text-xl font-bold text-[var(--color-text)] mb-4">国土交通省の仕様書にある塗料の区分</h2>

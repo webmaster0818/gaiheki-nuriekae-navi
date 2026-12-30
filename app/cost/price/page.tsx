@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 };
 
 const paintCostTable = [
-  { paint: "ウレタン塗料", durability: "約8〜10年", perSqm: "2,000〜2,970円/㎡", total30tsubo: "約63万〜101万円", feature: "低価格・弾力性がある" },
-  { paint: "シリコン塗料", durability: "約10〜15年", perSqm: "2,640〜3,850円/㎡", total30tsubo: "約72万〜113万円", feature: "費用対効果が高く、採用が多い" },
-  { paint: "フッ素塗料", durability: "約15〜20年", perSqm: "3,850〜5,500円/㎡", total30tsubo: "約88万〜135万円", feature: "耐久性が高く、長寿命" },
+  { paint: "ウレタン塗料", durability: "約8〜10年", perSqm: "2,000〜2,970円/㎡", total30tsubo: "約63万〜101万円", feature: "3種類のうち単価が最も低い" },
+  { paint: "シリコン塗料", durability: "約10〜15年", perSqm: "2,640〜3,850円/㎡", total30tsubo: "約72万〜113万円", feature: "価格と耐久性のバランスから、最も多く選ばれている" },
+  { paint: "フッ素塗料", durability: "約15〜20年", perSqm: "3,850〜5,500円/㎡", total30tsubo: "約88万〜135万円", feature: "3種類のうち耐用年数が最も長く、単価も高い" },
 ];
 
 const costBreakdown = [
@@ -95,7 +95,7 @@ export default function CostPricePage() {
             ※総費用の目安は、足場や諸経費を含み、付帯部（軒天・雨樋など）の塗装を除いた税込の総額です。平米単価は、3回塗りの材料費と施工費を含みます。劣化状況・地域・業者により変わります。
           </p>
           <p className="mt-1 text-xs text-[var(--color-text-muted)]">
-            出典：耐用年数・平米単価・総費用の目安は、外壁塗装の窓口「
+            出典：耐用年数・平米単価・総費用の目安・特徴は、外壁塗装の窓口「
             <a href="https://gaiheki-madoguchi.com/articles/2693" target="_blank" rel="noopener noreferrer" className="text-[var(--color-primary)] hover:underline">2026年外壁塗装の価格表 坪数別・塗料別の費用相場と見積もりの見方</a>
             」によります（2026年8月時点の価格資料。2026年12月30日確認）。セラミック塗料の金額は、この価格表に載っていないため記載していません。
           </p>
