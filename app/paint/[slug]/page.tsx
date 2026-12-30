@@ -99,8 +99,47 @@ export default async function PaintPage({ params }: Props) {
         <p className="mt-2 text-xs text-[var(--color-text-muted)]">
           出典：耐用年数と塗装単価の目安は、外壁塗装の窓口「
           <a href="https://gaiheki-madoguchi.com/articles/2693" target="_blank" rel="noopener noreferrer" className="text-[var(--color-primary)] hover:underline">2026年外壁塗装の価格表</a>
-          」の塗料別の価格表によります（税込・税別の記載なし。2026年10月25日確認）。セラミック塗料の耐用年数と単価は、公式の情報で確認できないため記載していません。
+          」の塗料別の価格表によります（下塗り・中塗り・上塗りの材料費と施工費を含む税込の金額・2026年8月時点。2026年12月30日確認）。セラミック塗料の耐用年数と単価は、この価格表に載っていないため記載していません。
         </p>
+
+        {slug === "comparison" && (
+          <section className="mt-10">
+            <h2 className="text-xl font-bold text-[var(--color-text)] mb-4">国土交通省の仕様書にある塗料の区分</h2>
+            <p className="text-sm text-[var(--color-text-sub)] leading-relaxed">
+              国の建物の改修に使う「公共建築改修工事標準仕様書（建築工事編）令和7年版」は、コンクリートなどの屋外の面に塗る耐候性塗料の上塗り（JIS K 5658「建築用耐候性上塗り塗料」）を、主な原料で3つの等級に分けています。
+            </p>
+            <ul className="mt-4 space-y-2 text-sm text-[var(--color-text-sub)] list-disc pl-5">
+              <li><strong>1級</strong>：主な原料がふっ素樹脂（工事の種別はA種）</li>
+              <li><strong>2級</strong>：主な原料がシリコーン樹脂（工事の種別はB種）</li>
+              <li><strong>3級</strong>：主な原料がポリウレタン樹脂（工事の種別はC種）</li>
+            </ul>
+            <p className="mt-4 text-sm text-[var(--color-text-sub)] leading-relaxed">
+              どの等級も、下地調整のあとに下塗り・中塗り・上塗りの順で塗り、塗付け量は下塗り0.08kg/㎡、中塗り0.14kg/㎡、上塗り0.10kg/㎡です。中塗りには、上塗りの樹脂に対応した塗料が決められています。
+            </p>
+            <p className="mt-3 text-sm text-[var(--color-text-sub)] leading-relaxed">
+              凹凸のある仕上塗材（複層仕上塗材・可とう形改修塗材）の上塗材は、同じ仕様書でアクリル系、シリカ系、ポリウレタン系、アクリルシリコン系、ふっ素系に分かれています。どちらの区分にも「セラミック」はありません。セラミック塗料の見積もりを受けたときは、上塗りの樹脂が何系かを業者に確認すると、ほかの塗料と比べやすくなります。
+            </p>
+            <p className="mt-3 text-sm text-[var(--color-text-sub)] leading-relaxed">
+              この仕様書は国の建物の工事に使うもので、住宅の塗装工事に義務づけられたものではありません。
+            </p>
+            <p className="mt-2 text-xs text-[var(--color-text-muted)]">
+              出典：国土交通省「
+              <a href="https://www.mlit.go.jp/gobuild/content/001888823.pdf" target="_blank" rel="noopener noreferrer" className="text-[var(--color-primary)] hover:underline">公共建築改修工事標準仕様書（建築工事編）令和7年版</a>
+              」（PDF）表4.5.2・表7.8.3をもとに当サイトが要約（2026年12月30日確認）
+            </p>
+          </section>
+        )}
+        {slug === "ceramic" && (
+          <p className="mt-2 text-xs text-[var(--color-text-muted)]">
+            出典：遮熱塗料の計算値は、環境省 環境技術実証事業「
+            <a href="https://www.env.go.jp/policy/etv/pdf/list/h25/051-1321a.pdf" target="_blank" rel="noopener noreferrer" className="text-[var(--color-primary)] hover:underline">実証番号051-1321 概要版</a>
+            」（PDF）によります（2026年12月30日確認）。遮熱と断熱の違いは「
+            <Link href="/paint/insulation/" className="text-[var(--color-primary)] hover:underline">断熱塗料と遮熱塗料の違い</Link>
+            」、助成の条件は「
+            <Link href="/paint/heat-shield/" className="text-[var(--color-primary)] hover:underline">遮熱塗料</Link>
+            」のページに掲載しています。
+          </p>
+        )}
 
         {/* Pros/Cons */}
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">

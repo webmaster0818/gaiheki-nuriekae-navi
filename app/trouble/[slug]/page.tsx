@@ -257,7 +257,7 @@ export default async function TroublePage({ params }: Props) {
                   <span className="block mt-1 text-xs text-[var(--color-text-muted)]">
                     出典：
                     <a href={trouble.repairCostSource.url} target="_blank" rel="noopener noreferrer" className="text-[var(--color-primary)] hover:underline">{trouble.repairCostSource.label}</a>
-                    （税込・税別の記載なし。{trouble.repairCostSource.checkedAt}確認）。金額は業者の見積もりで確認してください。
+                    （2026年8月時点の価格資料。{trouble.repairCostSource.checkedAt}確認）。金額は業者の見積もりで確認してください。
                   </span>
                 )}
               </>
