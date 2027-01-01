@@ -133,7 +133,7 @@ export default function SubsidyListPage(p: Props) {
         <section className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-3">
           <Link href="/cost/subsidy/" className="block p-4 bg-white border border-[var(--color-border)] rounded-xl hover:border-[var(--color-primary)] transition-colors">
             <span className="block font-bold text-sm text-[var(--color-text)]">国の補助金と申請の流れ</span>
-            <span className="block mt-1 text-xs text-[var(--color-text-sub)]">みらいエコ住宅2026事業などの対象工事</span>
+            <span className="block mt-1 text-xs text-[var(--color-text-sub)]">国の事業の受付終了と2027年の予算案</span>
           </Link>
           <Link href="/cost/price/" className="block p-4 bg-white border border-[var(--color-border)] rounded-xl hover:border-[var(--color-primary)] transition-colors">
             <span className="block font-bold text-sm text-[var(--color-text)]">外壁塗装の費用相場</span>
