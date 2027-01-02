@@ -40,7 +40,7 @@ const wardDesc: Record<string, { part: string; desc: string; limit?: string }> =
   "katsushika-ku": { part: "外壁・屋根", desc: "高反射率塗装が屋根等又は壁で一律5万円、両方で10万円", limit: "2027年3月31日まで（着工4週間前までに事前協議）" },
   "kawagoe-shi": { part: "外壁・屋根", desc: "改修工事費用（税抜）の5%・限度額5万円", limit: "後期の受付は2026年12月28日で期限を過ぎました" },
   "minato-ku": { part: "屋根・屋上のみ", desc: "材料費の全額か面積×2千円の低い方・区民は上限30万円", limit: "2027年1月29日まで" },
-  "shinjuku-ku": { part: "屋根・屋上のみ", desc: "高反射率塗装が1㎡あたり2,000円・上限20万円", limit: "次の受付は第4期の2027年1月12日〜3月12日（第3期は2026年12月25日で期限）" },
+  "shinjuku-ku": { part: "屋根・屋上のみ", desc: "高反射率塗装が1㎡あたり2,000円・上限20万円", limit: "第4期の受付期間は2027年1月12日〜3月12日（予算の上限に達した日で終了）" },
   "bunkyo-ku": { part: "屋根・屋上のみ", desc: "高日射反射率塗料が1㎡あたり2千円・上限40万円", limit: "設置日に応じた申請期間（予算に達し次第終了）" },
   "koto-ku": { part: "屋根・屋上・ベランダ", desc: "高反射率塗装が1㎡あたり1,000円・上限20万円", limit: "2027年3月15日まで" },
   "shinagawa-ku": { part: "外壁・屋根", desc: "遮熱性塗装、工事費用の10%・区民は上限20万円" },
@@ -145,9 +145,9 @@ export default function SubsidyPage() {
         <h1 className="mt-4 text-2xl md:text-3xl font-bold text-[var(--color-text)]">
           外壁塗装・屋根塗装の助成金・補助金【2026年版】受付中の自治体と申請方法
         </h1>
-        <p className="mt-2 text-xs text-[var(--color-text-muted)]">受付状況の最終確認：2026年12月25日（港区・新宿区・文京区・川越市は12月22日。各自治体の公式サイト）</p>
+        <p className="mt-2 text-xs text-[var(--color-text-muted)]">受付状況の最終確認：2026年12月25日（港区・文京区・川越市は12月22日、新宿区は2027年1月2日。各自治体の公式サイト）</p>
         <p className="mt-3 text-[var(--color-text-sub)] leading-relaxed">
-          外壁塗装の補助金は、市区町村の住宅リフォーム助成や遮熱塗装の助成で受けられる場合があります。当サイトが公式サイトで確認した{listed.length}市区のうち、2026年12月25日までの確認で受付中で、12月29日時点でも受付期間内なのは{openWards.length}市区です（第3期の期限を過ぎた新宿区と、後期の期限を過ぎた川越市を除く）。外壁の塗装も対象なのは、大田区（10%・上限20万円）、杉並区（20%・上限15万円）、墨田区（屋根全体と合わせて10%・上限15万円）、葛飾区（5万円または10万円）です。川越市（5%・上限5万円）も外壁の塗装が対象ですが、後期の受付は2026年12月28日で期限を過ぎました。国のみらいエコ住宅2026事業（リフォーム）は外壁塗装を補助対象工事に含めておらず、2026年12月31日で受付を終了しました。
+          外壁塗装の補助金は、市区町村の住宅リフォーム助成や遮熱塗装の助成で受けられる場合があります。当サイトが公式サイトで確認した{listed.length}市区のうち、2026年12月25日までの確認で受付中で、12月29日時点でも受付期間内なのは{openWards.length}市区です（第4期の受付が2027年1月12日からの新宿区と、後期の期限を過ぎた川越市を除く）。外壁の塗装も対象なのは、大田区（10%・上限20万円）、杉並区（20%・上限15万円）、墨田区（屋根全体と合わせて10%・上限15万円）、葛飾区（5万円または10万円）です。川越市（5%・上限5万円）も外壁の塗装が対象ですが、後期の受付は2026年12月28日で期限を過ぎました。国のみらいエコ住宅2026事業（リフォーム）は外壁塗装を補助対象工事に含めておらず、2026年12月31日で受付を終了しました。
         </p>
 
         <div className="mt-4 p-4 bg-amber-50 border border-amber-200 rounded-xl">
@@ -192,7 +192,7 @@ export default function SubsidyPage() {
           {betweenWards.map((w) => (
             <p key={w.slug} className="mt-3 text-sm text-[var(--color-text-sub)] leading-relaxed">
               <Link href={`/cost/subsidy/${w.slug}/`} className="text-[var(--color-primary)] hover:underline">{w.ward}</Link>
-              （{wardDesc[w.slug].part}・{wardDesc[w.slug].desc}）は現在、受付の期間外です。{wardDesc[w.slug].limit}。
+              （{wardDesc[w.slug].part}・{wardDesc[w.slug].desc}）は、{wardDesc[w.slug].limit}。
             </p>
           ))}
           <p className="mt-2 text-xs text-[var(--color-text-muted)] leading-relaxed">
